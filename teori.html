@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Membaca Rumusnya | Yang Mengalir</title>
+<meta name="description" content="Memahami rumus Navier-Stokes pelan-pelan dengan gambar: dari satu kotak kecil fluida sampai pipa, sayap, kabel, badai, dan simulasi komputer.">
+<meta name="theme-color" content="#06080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080b'/%3E%3Cpath d='M16 29V19c0-5-6-5-6-10 0-4 7-4 7 0s-3 4-3 1' fill='none' stroke='%23f3ecdf' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;1,400&family=Ysabeau:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/teori.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke isi</a>
+
+<header class="atas">
+  <a class="merek" href="index.html" aria-label="Yang Mengalir, ke halaman pertama">Yang Mengalir</a>
+  <div class="alat">
+    <details class="daftar">
+      <summary><span class="daftar-kata">Bagian</span><span class="daftar-kini" aria-hidden="true"></span></summary>
+      <nav aria-label="Daftar bagian">
+        <ol>
+          <li><a href="#pembuka">Pembuka</a></li>
+          <li><a href="#bekal">Arti simbol</a></li>
+          <li><a href="#turunan">Menyusun rumusnya</a></li>
+          <li><a href="#suku">Kalau satu suku hilang</a></li>
+          <li><a href="#reynolds">Bilangan Reynolds</a></li>
+          <li><a href="#pipa">Pipa dan pembuluh</a></li>
+          <li><a href="#sayap">Sayap</a></li>
+          <li><a href="#lapisan">Lapisan batas</a></li>
+          <li><a href="#kawat">Kawat yang berdengung</a></li>
+          <li><a href="#turbulensi">Turbulensi</a></li>
+          <li><a href="#badai">Badai dan Bumi</a></li>
+          <li><a href="#komputer">Cara komputer menghitung</a></li>
+          <li><a href="#batas">Yang belum terbukti</a></li>
+          <li class="ke-halaman"><a href="index.html">Halaman 1: Yang Mengalir</a></li>
+          <li><a href="misteri.html">Halaman 3: Yang Belum Terjawab</a></li>
+        </ol>
+      </nav>
+    </details>
+    <button type="button" class="tombol-animasi" id="animasi">Matikan animasi</button>
+  </div>
+</header>
+
+<main id="isi">
+
+<section class="adegan" id="pembuka" data-nama="Pembuka">
+  <div class="panggung">
+    <canvas data-scene="karman" role="img" aria-label="Aliran melewati sebuah batang. Di belakangnya, pusaran lepas bergantian."></canvas>
+    <p class="jenis">Simulasi 2D</p>
+  </div>
+  <div class="cerita">
+    <div class="langkah judul-utama">
+      <div class="narasi">
+        <h1>Membaca Rumusnya</h1>
+        <p class="anak-judul">Teori di balik Yang Mengalir, dijelaskan pelan-pelan dengan gambar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="peta" data-nama="Peta halaman">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-peta" role="img" aria-label="Peta halaman: menyusun rumus, mengenal wataknya, memakainya, lalu melihat batasnya."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kita mau ke mana?</h2>
+          <p>Di <a href="index.html">halaman pertama</a> kamu sudah mengenal empat hal yang mengatur aliran. Di sini kita melihat bagaimana keempatnya ditulis menjadi rumus, lalu rumus itu dipakai.</p>
+          <p>Urutannya: <b>menyusun</b> rumusnya, <b>mengenal</b> wataknya, <b>memakainya</b> pada benda nyata, lalu melihat <b>batasnya</b>.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Kalau rumusnya bikin pusing</h3>
+          <p>Lewati saja rumusnya. Di bawah setiap rumus penting ada baris <b>Dibaca</b>, yang mengatakan hal yang sama dengan kata-kata.</p>
+          <p>Di akhir hampir setiap bagian ada <b>Intinya</b>. Kalau kamu hanya membaca dua baris itu, ceritanya tetap utuh.</p>
+          <p>Bagian "Hitung" boleh dilewati. Isinya contoh soal untuk yang ingin mencoba.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bekal" data-nama="Arti simbol">
+  <div class="layar-kata">
+    <h2>Kenalan dulu dengan simbolnya</h2>
+    <p class="pengantar">Rumus adalah kalimat yang disingkat. Simbol-simbol ini kata-katanya. Tidak perlu dihafal, kamu bisa kembali ke sini kapan saja.</p>
+    <dl class="kamus"><div><dt><math><mrow><mi class="vek">u</mi></mrow></math></dt><dd>kecepatan: seberapa cepat dan ke arah mana</dd></div><div><dt><math><mrow><mi>p</mi></mrow></math></dt><dd>tekanan: seberapa kuat fluida mendesak</dd></div><div><dt><math><mrow><mi>ρ</mi></mrow></math></dt><dd>massa jenis: seberapa berat fluida untuk ukuran yang sama (dibaca "ro")</dd></div><div><dt><math><mrow><mi>μ</mi></mrow></math></dt><dd>kekentalan: madu besar, air kecil (dibaca "mu")</dd></div><div><dt><math><mrow><mi class="vek">f</mi></mrow></math></dt><dd>gaya dari luar, misalnya gravitasi</dd></div><div><dt><math><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi></mrow><mrow><mi mathvariant="normal">∂</mi>t</mrow></mfrac></mrow></math></dt><dd>seberapa cepat sesuatu berubah seiring waktu</dd></div><div><dt><math><mrow><mo>∇</mo></mrow></math></dt><dd>seberapa cepat sesuatu berubah kalau kamu pindah tempat (dibaca "nabla")</dd></div></dl>
+    <p class="pengantar">Huruf tebal berarti punya arah, seperti panah. Huruf biasa hanya angka.</p>
+  </div>
+  <div class="layar-kata pendek">
+    <h2>Tiga pertanyaan</h2>
+    <p class="pengantar">Bayangkan peta cuaca: setiap tempat punya angkanya sendiri. Dalam fluida juga begitu, setiap titik punya tekanan dan kecepatannya sendiri.</p>
+    <p class="pengantar">Dengan ∇, kita bisa mengajukan tiga pertanyaan di titik mana pun. Coba satu per satu pada gambar berikut.</p>
+  </div>
+  <div class="adegan lab lab-op">
+    <h3 class="tersembunyi">Gradien, divergensi, dan Laplacian</h3>
+    <div class="pilihan" role="group" aria-label="Pilih operasi">
+      <button type="button" data-op="grad" aria-pressed="true"><span class="op-rumus">∇p</span> Gradien</button>
+      <button type="button" data-op="div" aria-pressed="false"><span class="op-rumus">∇·<b>u</b></span> Divergensi</button>
+      <button type="button" data-op="lap" aria-pressed="false"><span class="op-rumus">∇²p</span> Laplacian</button>
+    </div>
+    <div class="lab-isi">
+      <div class="lab-teks">
+        <div data-untuk="grad"><h4>Ke mana nilainya naik paling curam?</h4><div class="rumus"><math display="block"><mrow><mo>∇</mo><mi>p</mi><mo>=</mo><mo>(</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>x</mi></mrow></mfrac><mo>,</mo><mspace width=".22em"/><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>y</mi></mrow></mfrac><mo>)</mo></mrow></math></div><p>Bayangkan peta gunung: panah putih menunjuk ke arah mendaki. Fluida didorong ke arah sebaliknya, dari tekanan tinggi ke rendah. Karena itu ada tanda minus: <span class="rapat"><math><mrow><mrow class="w-tekanan"><mo>−</mo><mo>∇</mo><mi>p</mi></mrow></mrow></math>.</span></p></div>
+        <div data-untuk="div" hidden><h4>Apakah yang keluar lebih banyak daripada yang masuk?</h4><div class="rumus"><math display="block"><mrow><mo>∇</mo><mo>·</mo><mi class="vek">u</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mrow><mi>u</mi></mrow><mrow><mi>x</mi></mrow></msub></mrow><mrow><mi mathvariant="normal">∂</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mrow><mi>u</mi></mrow><mrow><mi>y</mi></mrow></msub></mrow><mrow><mi mathvariant="normal">∂</mi><mi>y</mi></mrow></mfrac></mrow></math></div><p>Lihat kotak kecilnya. Positif berarti lebih banyak yang keluar, negatif berarti lebih banyak yang masuk. Untuk air, nilainya harus nol di mana-mana, karena air tidak bisa menumpuk.</p></div>
+        <div data-untuk="lap" hidden><h4>Seberapa beda titik ini dari rata-rata tetangganya?</h4><div class="rumus"><math display="block"><mrow><msup><mrow><mo>∇</mo></mrow><mrow><mn>2</mn></mrow></msup><mi>p</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi mathvariant="normal">∂</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>p</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mi mathvariant="normal">∂</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>p</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></div><p>Bandingkan titik kuning dengan empat tetangganya. Positif berarti tetangganya rata-rata lebih tinggi, negatif berarti lebih rendah. Inilah cara <b class="w-kental">kekentalan</b> bekerja: titik yang terlalu cepat diperlambat, yang terlalu lambat dipercepat.</p></div>
+        <p class="bacaan" id="op-baca"></p>
+        <p class="kecil" id="op-petunjuk"><span class="untuk-kursor">Gerakkan kursor di atas gambar, atau pilih gambarnya lalu tekan tombol panah.</span><span class="untuk-jari">Geser jari ke samping di atas gambar.</span></p>
+      </div>
+      <div class="lab-gambar"><canvas data-scene="operator" tabindex="0" role="application" aria-label="Peta medan dengan satu titik pengukur yang bisa dipindahkan" aria-describedby="op-petunjuk"></canvas></div>
+    </div>
+    <p class="jenis">Hitungan sederhana</p>
+  </div>
+</section>
+
+<section id="turunan" data-nama="Menyusun rumusnya">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="kotak" role="img" aria-label="Sebuah kotak kecil fluida di tengah aliran. Panah gaya pada sisi-sisinya berganti mengikuti cerita."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Mulai dari satu kotak kecil</h2>
+          <p>Aliran yang rumit sulit dipikirkan sekaligus. Jadi ambil satu kotak kecil fluida, lalu tanyakan: apa saja yang mendorongnya?</p>
+          <p>Aturannya sama seperti mendorong troli belanja. Makin kuat dorongannya, makin cepat ia bertambah laju. Makin berat isinya, makin susah.</p>
+          <div class="rumus"><math display="block"><mrow><mtext>massa</mtext><mo>×</mo><mtext>percepatan</mtext><mo>=</mo><mtext>gaya</mtext></mrow></math></div>
+          <p>Ini hukum Newton. Yang perlu kita lakukan hanya mengisi kedua sisinya untuk fluida. Untuk massa, kita pakai massa jenis ρ, yaitu massa untuk setiap satuan volume.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Sisi kiri: percepatan</h3>
+          <p>Kamu hanyut di sungai. Lajumu bisa bertambah karena dua hal: seluruh sungai makin deras, atau kamu terbawa ke bagian yang sempit dan deras.</p>
+          <div class="rumus"><math display="block"><mrow><mtext>percepatan</mtext><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi class="vek">u</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mrow class="w-arus"><mi class="vek">u</mi><mo>·</mo><mo>∇</mo><mi class="vek">u</mi></mrow></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> perubahan di tempat, ditambah perubahan karena <b class="w-arus">terbawa arus</b> ke tempat lain.</p>
+          <p>Pada gambar, kotaknya makin cepat saat masuk ke bagian sempit, padahal sungainya sendiri tidak berubah.</p>
+          <details class="hitung"><summary>Hitung: air melaju dari 1 ke 2 m/s sepanjang 0,5 m. Berapa percepatannya di tengah?</summary><div><p>Kecepatan naik 1 m/s tiap 0,5 m, berarti naik 2 m/s tiap meter. Di tengah, lajunya 1,5 m/s.</p><div class="rumus"><math display="block"><mrow><mn>1,5</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>3</mn><mspace width=".22em"/><mtext>m/s²</mtext></mrow></math></div></div></details>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Sisi kanan: tekanan</h3>
+          <p>Tekanan mendesak kotak dari kiri dan dari kanan. Kalau sama kuat, kotaknya tidak ke mana-mana. Kalau kiri lebih kuat, ia terdorong ke kanan.</p>
+          <div class="rumus"><math display="block"><mrow><mrow class="w-tekanan"><mo>−</mo><mo>∇</mo><mi>p</mi></mrow></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> dorongan dari <b class="w-tekanan">tekanan</b> tinggi menuju tekanan rendah.</p>
+          <details class="hitung"><summary>Hitung: tekanan air turun 100 Pa sepanjang 10 cm. Berapa percepatannya?</summary><div><p>Bagi beda tekanan dengan jaraknya, lalu dengan massa jenis air, 1000 kg/m³.</p><div class="rumus"><math display="block"><mrow><mfrac><mrow><mn>100</mn></mrow><mrow><mn>0,1</mn><mo>×</mo><mn>1000</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mspace width=".22em"/><mtext>m/s²</mtext></mrow></math></div></div></details>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Sisi kanan: kekentalan</h3>
+          <p>Lapisan di atas kotak lebih cepat, jadi ia menarik kotak maju. Lapisan di bawahnya lebih lambat, jadi ia menahan. Akhirnya kotak dipaksa menyamai tetangganya.</p>
+          <div class="rumus"><math display="block"><mrow><mrow class="w-kental"><mi>μ</mi><msup><mrow><mo>∇</mo></mrow><mrow><mn>2</mn></mrow></msup><mi class="vek">u</mi></mrow></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> <b class="w-kental">kekentalan</b> dikali seberapa beda kecepatan kotak ini dari rata-rata tetangganya.</p>
+          <p class="kecil">Berlaku untuk fluida seperti air dan udara, yang kekentalannya tidak berubah saat diaduk. Saus tomat dan darah tidak sesederhana itu.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Sisi kanan: gaya dari luar</h3>
+          <p>Gravitasi menarik seluruh isi kotak sekaligus, tanpa perlu menyentuhnya.</p>
+          <div class="rumus"><math display="block"><mrow><mrow class="w-gaya"><mi class="vek">f</mi></mrow></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> <b class="w-gaya">gaya dari luar</b>, misalnya gravitasi.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Satu syarat: tidak ada yang hilang</h3>
+          <p>Kotaknya tidak bisa menimbun fluida. Yang masuk harus sama banyak dengan yang keluar.</p>
+          <div class="rumus"><math display="block"><mrow><mo>∇</mo><mo>·</mo><mi class="vek">u</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> di setiap titik, yang masuk sama dengan yang keluar.</p>
+          <p>Kalau di suatu tempat fluida mulai menumpuk, tekanan di sana langsung naik dan mendorongnya pergi.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Sekarang gabungkan</h2>
+          <div class="rumus"><math display="block"><mrow><mi>ρ</mi><mo>(</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi class="vek">u</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mrow class="w-arus"><mi class="vek">u</mi><mo>·</mo><mo>∇</mo><mi class="vek">u</mi></mrow><mo>)</mo></mrow></math></div>
+          <div class="rumus"><math display="block"><mrow><mo>=</mo><mrow class="w-tekanan"><mo>−</mo><mo>∇</mo><mi>p</mi></mrow><mo>+</mo><mrow class="w-kental"><mi>μ</mi><msup><mrow><mo>∇</mo></mrow><mrow><mn>2</mn></mrow></msup><mi class="vek">u</mi></mrow><mo>+</mo><mrow class="w-gaya"><mi class="vek">f</mi></mrow></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> massa jenis kali percepatan (termasuk karena <b class="w-arus">terbawa arus</b>) sama dengan dorongan <b class="w-tekanan">tekanan</b>, ditambah tarikan <b class="w-kental">kekentalan</b>, ditambah <b class="w-gaya">gaya luar</b>.</p>
+          <p class="intinya"><b>Intinya:</b> persamaan Navier-Stokes adalah hukum Newton untuk satu kotak kecil fluida, dengan syarat tidak ada fluida yang hilang.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="suku" data-nama="Kalau satu suku hilang">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="potret-suku" role="img" aria-label="Dua gambar bersebelahan. Kiri: asap hangat naik melewati bola dengan rumus lengkap. Kanan: asap yang sama dengan satu suku dihapus."></canvas>
+      <p class="jenis">Potret simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kalau satu bagian rumus dihapus?</h2>
+          <p>Setiap bagian rumus punya tugas. Cara termudah melihat tugasnya adalah menghapusnya.</p>
+          <p>Di gambar ini asap hangat naik dan bertemu bola. Kiri selalu memakai rumus lengkap. Kanan kehilangan satu bagian. Bandingkan keduanya.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Tanpa <b class="w-arus">terbawa arus</b></h3>
+          <p>Asap mengembang lebar dan rapi. Ia tidak meliuk dan tidak pecah.</p>
+          <p class="intinya"><b>Intinya:</b> <b class="w-arus">terbawa arus</b> adalah sumber liukan dan pusaran.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Tanpa <b class="w-tekanan">tekanan</b></h3>
+          <p>Asap naik lurus dan lenyap di bola. Tidak ada yang menyuruhnya berbelok.</p>
+          <p class="intinya"><b>Intinya:</b> <b class="w-tekanan">tekanan</b> membuat fluida menyingkir dan mengitari rintangan.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Tanpa <b class="w-kental">kekentalan</b></h3>
+          <p>Alirannya jauh lebih kusut, dan lipatannya lebih tajam. Tidak ada yang meredam liukan kecil.</p>
+          <p class="intinya"><b>Intinya:</b> <b class="w-kental">kekentalan</b> merapikan aliran.</p>
+          <p class="kecil">Hitungan komputer selalu sedikit meredam, jadi di sini kekentalannya tidak benar-benar nol.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Tanpa <b class="w-gaya">gaya luar</b></h3>
+          <p>Asapnya diam di tempat. Tidak ada yang mengangkatnya.</p>
+          <p class="intinya"><b>Intinya:</b> <b class="w-gaya">gaya luar</b>, di sini gaya apung karena panas, yang memulai gerak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reynolds" data-nama="Bilangan Reynolds">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-re" role="img" aria-label="Diagram perbandingan: air dan madu yang diaduk, tarik-menarik antara arus dan kekentalan, serta dua batang berbeda ukuran dengan pola aliran yang sama."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kapan aliran tenang, kapan kacau?</h2>
+          <p>Aduk air, lalu angkat sendoknya. Air masih berputar lama. Lakukan pada madu, dan putarannya langsung berhenti.</p>
+          <p>Di dalam rumus ada dua bagian yang saling melawan. <b class="w-arus">Terbawa arus</b> ingin terus bergerak dan membesarkan liukan. <b class="w-kental">Kekentalan</b> ingin menghentikannya.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Siapa yang lebih kuat?</h3>
+          <p>Bandingkan kekuatan keduanya dengan satu pembagian:</p>
+          <div class="rumus"><math display="block"><mrow><mi>Re</mi><mo>=</mo><mfrac><mrow><mrow class="w-arus"><mtext>kekuatan arus</mtext></mrow></mrow><mrow><mrow class="w-kental"><mtext>kekuatan kekentalan</mtext></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>U</mi><mi>L</mi></mrow><mrow><mi>μ</mi></mrow></mfrac></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> massa jenis × laju × ukuran benda, dibagi kekentalan.</p>
+          <p>Hasilnya disebut <b>bilangan Reynolds</b>, disingkat Re. Re kecil: kekentalan menang, alirannya tenang. Re besar: arus menang, alirannya mudah kacau.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Rumus yang sama tanpa satuan</h3>
+          <p>Lihat dua batang ini. Yang satu empat kali lebih besar, tetapi anginnya empat kali lebih pelan. Ukuran dan lajunya berbeda, Re-nya sama.</p>
+          <p>Hasilnya: <b>pola alirannya sama</b>, hanya ukurannya yang berbeda.</p>
+          <div class="rumus"><math display="block"><mrow><mfrac><mrow><mi>D</mi><mi class="vek">u</mi></mrow><mrow><mi>D</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mo>∇</mo><mi>p</mi><mo>+</mo><mrow class="w-kental"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>Re</mi></mrow></mfrac></mrow><msup><mrow><mo>∇</mo></mrow><mrow><mn>2</mn></mrow></msup><mi class="vek">u</mi></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> kalau panjang, laju, dan waktu diukur relatif terhadap bendanya, satu-satunya angka yang tersisa di rumus adalah Re.</p>
+          <p>Inilah alasan model kecil pesawat bisa diuji di terowongan angin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="potret-re" role="img" aria-label="Tiga potret aliran melewati batang. Pada Re 20 jejaknya lurus dan tenang, pada Re 80 mulai berkelok, pada Re 200 penuh pusaran."></canvas>
+      <p class="jenis">Potret simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Batang yang sama, tiga nilai Re</h3>
+          <p>Aliran datang dari kiri dan melewati sebuah batang. Yang diubah hanya Re.</p>
+          <p><b>Re 20:</b> kedua sisi menutup lagi dengan rapi.</p>
+          <p><b>Re 80:</b> jejaknya mulai berkelok.</p>
+          <p><b>Re 200:</b> pusaran lepas bergantian, kiri lalu kanan.</p>
+          <p class="kecil">Dalam percobaan, perubahan dari tenang ke berkelok terjadi di sekitar Re 47.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-re2" role="img" aria-label="Garis angka bilangan Reynolds dari debu sampai mobil."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Re di sekitarmu</h3>
+          <p>Debu yang melayang hidup di dunia yang terasa sekental madu. Mobil hidup di dunia yang dikuasai arus.</p>
+          <p>Untuk air di dalam pipa, alirannya biasanya tenang di bawah Re 2.300 dan kacau di atas 2.900. Air keranmu umumnya sudah kacau di dalam pipa.</p>
+          <p class="intinya"><b>Intinya:</b> satu angka, Re, cukup untuk menebak apakah aliran akan tenang atau kacau.</p>
+          <details class="hitung"><summary>Hitung: air mengalir 1 m/s di pipa selebar 1,5 cm. Berapa Re-nya?</summary><div><p>Untuk air, μ dibagi ρ kira-kira 0,000001 m²/s.</p><div class="rumus"><math display="block"><mrow><mfrac><mrow><mn>1</mn><mo>×</mo><mn>0,015</mn></mrow><mrow><mn>0,000001</mn></mrow></mfrac><mo>=</mo><mn>15.000</mn></mrow></math></div><p>Jauh di atas 2.900, jadi alirannya kacau.</p></div></details>
+          <p class="kecil">Angka di gambar dihitung dengan kekentalan air dan udara pada 20 °C.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pipa" data-nama="Pipa dan pembuluh">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="pipa" role="img" aria-label="Fluida mengalir di dalam pipa. Bagian tengah paling cepat, bagian di dinding diam."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Pipa: rumusnya jadi pendek</h2>
+          <p>Sekarang kita pakai rumusnya. Triknya: <b>coret bagian yang tidak penting</b>. Di pipa lurus dengan aliran tenang, hanya dua bagian yang tersisa.</p>
+          <div class="hidup"><p class="hidup-rumus" aria-hidden="true">ρ(<span class=" mati">∂<b>u</b>/∂t</span> + <span class="w-arus mati"><b>u</b>·∇<b>u</b></span>) = <span class="w-tekanan">−∇p</span> + <span class="w-kental">μ∇²<b>u</b></span> + <span class="w-gaya mati"><b>f</b></span></p><p class="kecil"><span class="tersembunyi">Suku yang diabaikan: perubahan di tempat, terbawa arus, gaya luar. </span>Yang dicoret: alirannya tidak berubah, tidak berbelok, dan gravitasi diabaikan.</p></div>
+          <p>Jadi <b class="w-tekanan">tekanan</b> mendorong dan <b class="w-kental">kekentalan</b> menahan, sama kuat.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Cepat di tengah, diam di dinding</h3>
+          <p>Fluida yang menyentuh dinding menempel dan diam. Makin jauh dari dinding, makin bebas ia bergerak. Panah di gambar menunjukkan lajunya.</p>
+          <div class="rumus"><math display="block"><mrow><mi>u</mi><mo>=</mo><mfrac><mrow><mrow class="w-tekanan"><mi mathvariant="normal">Δ</mi><mi>p</mi></mrow></mrow><mrow><mn>4</mn><mrow class="w-kental"><mi>μ</mi></mrow><mi>L</mi></mrow></mfrac><mo>(</mo><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> laju di jarak r dari tengah. Nilainya terbesar di tengah (r = 0) dan nol di dinding (r = R).</p>
+          <p class="kecil"><math><mrow><mi>R</mi></mrow></math> jari-jari pipa, <math><mrow><mi>L</mi></mrow></math> panjangnya, dan <math><mrow><mi mathvariant="normal">Δ</mi><mi>p</mi></mrow></math> beda tekanan antara kedua ujungnya.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Sempit sedikit, turun banyak</h3>
+          <p>Berapa banyak yang lewat setiap detik? Itu disebut debit.</p>
+          <div class="rumus"><math display="block"><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><mi>π</mi><mrow class="w-tekanan"><mi mathvariant="normal">Δ</mi><mi>p</mi></mrow><msup><mrow><mi>R</mi></mrow><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>8</mn><mrow class="w-kental"><mi>μ</mi></mrow><mi>L</mi></mrow></mfrac></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> debit sebanding dengan jari-jari <b>pangkat empat</b>.</p>
+          <p>Geser untuk menyempitkan pipanya:</p>
+          <div class="geseran">
+          <label for="jari-atur">Jari-jari pipa: <output id="jari-nilai" for="jari-atur"></output></label>
+          <input type="range" id="jari-atur" min="50" max="100" value="100" step="1">
+          <div class="ujung" aria-hidden="true"><span>50%</span><span>100%</span></div>
+          </div>
+          <p class="bacaan" id="jari-baca" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-pembuluh" role="img" aria-label="Dua pembuluh dibandingkan. Yang jari-jarinya berkurang sepuluh persen hanya mengalirkan enam puluh enam persen."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Kenapa pembuluh sempit berbahaya</h3>
+          <p>Pembuluh darah yang jari-jarinya berkurang 10% terlihat hampir sama. Tetapi dengan tekanan yang sama, alirannya turun sekitar 34%.</p>
+          <p class="intinya"><b>Intinya:</b> di pipa, tekanan melawan kekentalan, dan penyempitan kecil memangkas aliran secara besar-besaran.</p>
+          <details class="hitung"><summary>Hitung: jari-jari tinggal separuh. Berapa kali tekanan harus naik supaya debitnya tetap?</summary><div><div class="rumus"><math display="block"><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>16</mn><mspace width=".22em"/><mtext>kali</mtext></mrow></math></div></div></details>
+          <p class="kecil">Disederhanakan. Darah lebih rumit daripada air, alirannya berdenyut, dan pembuluhnya lentur.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sayap" data-nama="Sayap">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-sayap" role="img" aria-label="Diagram sayap dengan tekanan rendah di atas dan tekanan lebih tinggi di bawah, lalu saluran menyempit dengan pengukur tekanan."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kenapa pesawat bisa terangkat?</h2>
+          <p>Udara mendesak sayap dari atas dan dari bawah. Kalau desakan dari bawah lebih kuat, sayapnya terangkat.</p>
+          <p>Jadi pertanyaannya: kenapa tekanan di atas bisa lebih rendah?</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Makin cepat, makin rendah tekanannya</h3>
+          <p>Lihat saluran yang menyempit. Untuk bertambah cepat, fluida harus didorong dari belakang. Artinya tekanan di belakang lebih tinggi daripada di depan. Jadi di bagian yang cepat, tekanannya rendah.</p>
+          <div class="rumus"><math display="block"><mrow><mi>p</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mrow><mi>u</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mtext>tetap</mtext></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> kalau laju naik, tekanan harus turun, supaya jumlahnya tetap.</p>
+          <p>Ini <b>hukum Bernoulli</b>, yaitu Navier-Stokes dengan beberapa bagian dicoret:</p>
+          <div class="hidup"><p class="hidup-rumus" aria-hidden="true">ρ(<span class=" mati">∂<b>u</b>/∂t</span> + <span class="w-arus"><b>u</b>·∇<b>u</b></span>) = <span class="w-tekanan">−∇p</span> + <span class="w-kental mati">μ∇²<b>u</b></span> + <span class="w-gaya mati"><b>f</b></span></p><p class="kecil"><span class="tersembunyi">Suku yang diabaikan: perubahan di tempat, kekentalan, gaya luar. </span>Berlaku untuk aliran yang tetap, jauh dari permukaan, dan tanpa beda tinggi yang besar.</p></div>
+          <details class="hitung"><summary>Hitung: air melaju dari 1 ke 2 m/s. Berapa tekanannya turun?</summary><div><div class="rumus"><math display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mn>1000</mn><mo>×</mo><mo>(</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1500</mn><mspace width=".22em"/><mtext>Pa</mtext></mrow></math></div><p>Kira-kira setara dengan berat air setinggi 15 cm.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="tekanan-sayap" role="img" aria-label="Udara mengalir melewati sayap. Merah berarti tekanan tinggi, biru berarti tekanan rendah."></canvas>
+      <p class="jenis">Simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Coba miringkan sayapnya</h3>
+          <p><b class="w-tekanan">Merah</b> tekanannya tinggi, <b class="w-dingin">biru</b> tekanannya rendah. Garisnya menunjukkan jalan udara.</p>
+          <div class="geseran">
+          <label for="sudut-atur">Kemiringan: <output id="sudut-nilai" for="sudut-atur"></output></label>
+          <input type="range" id="sudut-atur" min="0" max="14" value="6" step="1">
+          <div class="ujung" aria-hidden="true"><span>0°</span><span>14°</span></div>
+          </div>
+          <p class="bacaan" id="sudut-baca"></p>
+          <p>Makin miring, makin besar beda tekanannya, dan makin kuat udara dibelokkan ke bawah. Sayap mendorong udara turun, udara mendorong sayap naik.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-sayap2" role="img" aria-label="Dua butir udara berpisah di depan sayap. Butir yang lewat atas tiba lebih dulu di belakang. Lalu dua pesawat dibandingkan: laju dua kali lipat memberi gaya angkat empat kali lipat."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Penjelasan yang keliru</h3>
+          <p>Sering ditulis: "Udara di atas menempuh jalan lebih panjang, jadi harus lebih cepat supaya tiba bersamaan dengan udara di bawah."</p>
+          <p>NASA menyebut penjelasan ini keliru. Tidak ada yang mengharuskan keduanya tiba bersamaan. Udara di atas malah biasanya tiba <b>lebih dulu</b>.</p><p>Yang benar: udara di atas membelok mengikuti lengkung sayap. Supaya ia tertarik ke arah sayap, tekanan di dekat sayap harus <b>lebih rendah</b> daripada di atasnya. Karena tekanannya rendah, udaranya melaju lebih cepat.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Seberapa besar gaya angkatnya?</h3>
+          <div class="rumus"><math display="block"><mrow><mtext>gaya angkat</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mrow><mi>V</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>A</mi><mi>C</mi></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> setengah × massa jenis udara × laju kuadrat × luas sayap × angka bentuk sayap (<span class="rapat"><math><mrow><mi>C</mi></mrow></math>).</span></p>
+          <p>Karena lajunya dikuadratkan, terbang dua kali lebih cepat memberi gaya angkat empat kali lipat.</p>
+          <p class="intinya"><b>Intinya:</b> sayap terangkat karena tekanan di bawahnya lebih tinggi daripada di atasnya.</p>
+          <details class="hitung"><summary>Hitung: laju 60 m/s, luas 16 m², C = 0,3, massa jenis udara 1,2 kg/m³. Berapa gaya angkatnya?</summary><div><div class="rumus"><math display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>×</mo><mn>1,2</mn><mo>×</mo><mn>3600</mn><mo>×</mo><mn>16</mn><mo>×</mo><mn>0,3</mn><mo>≈</mo><mn>10.400</mn><mspace width=".22em"/><mtext>N</mtext></mrow></math></div><p>Cukup untuk menopang sekitar satu ton.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lapisan" data-nama="Lapisan batas">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="lapis" role="img" aria-label="Angin bertiup di atas permukaan datar. Udara di permukaan diam, dan lapisan yang melambat makin tebal ke kanan."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Udara yang menempel</h2>
+          <p>Tepat di permukaan benda, udara diam. Sedikit di atasnya, udara sudah melaju kencang. Daerah peralihan yang tipis itu disebut <b>lapisan batas</b>.</p>
+          <p>Di gambar: panah putih menunjukkan laju di setiap ketinggian. Garis putus-putus adalah tepi lapisannya.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Seberapa tebal?</h3>
+          <div class="rumus"><math display="block"><mrow><mi>δ</mi><mo>≈</mo><mn>5</mn><msqrt><mfrac><mrow><mrow class="w-kental"><mi>ν</mi></mrow><mi>x</mi></mrow><mrow><mi>U</mi></mrow></mfrac></msqrt></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> lapisannya makin tebal kalau fluidanya kental dan jaraknya jauh dari ujung depan, dan makin tipis kalau anginnya kencang.</p>
+          <div class="geseran">
+          <label for="angin-atur">Laju angin: <output id="angin-nilai" for="angin-atur"></output></label>
+          <input type="range" id="angin-atur" min="1" max="7" value="5" step="0.5">
+          <div class="ujung" aria-hidden="true"><span>1 m/s</span><span>7 m/s</span></div>
+          </div>
+          <p class="bacaan" id="angin-baca" aria-live="polite"></p>
+          <p class="kecil"><math><mrow><mi>ν</mi></mrow></math> (dibaca "nu") adalah kekentalan dibagi massa jenis. Rumus ini berlaku selama lapisannya masih tenang.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-kipas" role="img" aria-label="Penampang baling-baling kipas. Butir debu kecil berada di dalam lapisan udara yang lambat."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Kenapa kipas tetap berdebu</h3>
+          <p>Kipas berputar kencang, tetapi debu halus tetap menempel di balingnya. Debu itu lebih kecil daripada tebal lapisan batas, jadi ia berada di udara yang hampir diam.</p>
+          <p class="intinya"><b>Intinya:</b> sekencang apa pun anginnya, udara yang menyentuh permukaan tetap diam.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kawat" data-nama="Kawat yang berdengung">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="kawat" role="img" aria-label="Penampang kawat di tengah angin. Pusaran lepas bergantian di belakangnya, dan gelombang di bawahnya menunjukkan nadanya."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kenapa kabel berdengung?</h2>
+          <p>Ingat batang dengan pusaran yang lepas bergantian? Kabel listrik juga begitu saat tertiup angin. Setiap pusaran yang lepas menyentak kabel sedikit ke samping.</p>
+          <p>Kalau sentakannya ratusan kali per detik, telinga kita mendengarnya sebagai nada.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Tebak nadanya</h3>
+          <div class="rumus"><math display="block"><mrow><mtext>frekuensi</mtext><mo>≈</mo><mn>0,2</mn><mo>×</mo><mfrac><mrow><mtext>laju angin</mtext></mrow><mrow><mtext>tebal kawat</mtext></mrow></mfrac></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> angin lebih kencang atau kawat lebih tipis, nadanya lebih tinggi.</p>
+          <div class="geseran">
+          <label for="tiup-atur">Laju angin: <output id="tiup-nilai" for="tiup-atur"></output></label>
+          <input type="range" id="tiup-atur" min="4" max="20" value="10" step="0.5">
+          <div class="ujung" aria-hidden="true"><span>4 m/s</span><span>20 m/s</span></div>
+          </div>
+          <div class="geseran">
+          <label for="tebal-atur">Tebal kawat: <output id="tebal-nilai" for="tebal-atur"></output></label>
+          <input type="range" id="tebal-atur" min="2" max="20" value="5" step="0.5">
+          <div class="ujung" aria-hidden="true"><span>2 mm</span><span>20 mm</span></div>
+          </div>
+          <p class="bacaan" id="nada-baca" aria-live="polite"></p>
+          <button type="button" class="tombol" id="nada" aria-pressed="false">Bunyikan nadanya</button>
+          <p class="kecil">Angka 0,2 berasal dari percobaan dan disebut <b>bilangan Strouhal</b>. Berlaku untuk Re sekitar 100 sampai 100.000. Bunyinya nada buatan, dan pusaran di gambar diperlambat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-cerobong" role="img" aria-label="Dua cerobong. Yang polos bergoyang karena pusaran lepas serempak, yang dililit sirip spiral tetap tegak."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Cerobong yang dililit</h3>
+          <p>Cerobong tinggi menghadapi masalah yang sama. Kalau irama pusarannya pas dengan ayunan alaminya, goyangannya bisa membesar, seperti ayunan yang didorong tepat waktu.</p>
+          <p>Karena itu sebagian cerobong dililit sirip spiral. Sirip itu mengacaukan pusaran supaya tidak lepas serempak.</p>
+          <p class="intinya"><b>Intinya:</b> pusaran yang lepas berirama bisa membuat benda bergetar, dan iramanya bisa dihitung.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="turbulensi" data-nama="Turbulensi">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-turbulensi" role="img" aria-label="Pusaran besar pecah menjadi pusaran sedang, lalu kecil, lalu menjadi panas. Berikutnya kisi hitung dan tiga cara menghitung."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Pusaran yang beranak</h2>
+          <p>Aduk kopi, dan kamu membuat satu pusaran besar. Pusaran itu pecah menjadi yang lebih kecil, lalu lebih kecil lagi.</p>
+          <p>Pada ukuran yang sangat kecil, kekentalan akhirnya menang. Geraknya habis dan berubah menjadi panas.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Seberapa kecil?</h3>
+          <div class="rumus"><math display="block"><mrow><mfrac><mrow><mtext>pusaran terbesar</mtext></mrow><mrow><mtext>pusaran terkecil</mtext></mrow></mfrac><mo>≈</mo><msup><mrow><mi>Re</mi></mrow><mrow><mn>3/4</mn></mrow></msup></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> makin besar Re, makin jauh beda ukuran antara pusaran terbesar dan terkecil.</p>
+          <p>Contohnya, pada Re 10.000 bedanya sekitar 1.000 kali. Kalau yang terbesar 10 cm, yang terkecil sekitar 0,1 mm.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Kenapa komputer kewalahan</h3>
+          <p>Komputer membagi ruang menjadi kotak. Supaya pusaran terkecil terlihat, kotaknya harus sekecil pusaran itu. Geser dan lihat akibatnya:</p>
+          <div class="geseran">
+          <label for="kaskade-atur">Bilangan Reynolds: <output id="kaskade-nilai" for="kaskade-atur"></output></label>
+          <input type="range" id="kaskade-atur" min="3" max="8" value="4" step="0.1">
+          <div class="ujung" aria-hidden="true"><span>1.000</span><span>100 juta</span></div>
+          </div>
+          <p class="bacaan" id="kaskade-baca" aria-live="polite"></p>
+          <div class="rumus"><math display="block"><mrow><mtext>jumlah titik</mtext><mo>≈</mo><msup><mrow><mi>Re</mi></mrow><mrow><mn>9/4</mn></mrow></msup></mrow></math></div>
+          <p class="kecil">Taksiran kasar untuk ruang tiga dimensi, 32 byte per titik.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Tiga jalan keluar</h3>
+          <p>Grafiknya menunjukkan laju di satu titik yang naik turun. Ada tiga cara menghitungnya:</p>
+          <dl class="cara">
+          <dt>Hitung semuanya (DNS)</dt><dd>Paling teliti, tetapi sangat mahal.</dd>
+          <dt>Hitung yang besar saja (LES)</dt><dd>Gerakan kecil ditaksir.</dd>
+          <dt>Hitung rata-ratanya (RANS)</dt><dd>Paling murah. Semua gejolaknya ditaksir.</dd>
+          </dl>
+          <p class="intinya"><b>Intinya:</b> turbulensi sulit bukan karena rumusnya kurang, tetapi karena detailnya terlalu banyak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="badai" data-nama="Badai dan Bumi">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-putar" role="img" aria-label="Bola menggelinding di piringan yang berputar. Dari luar jalannya lurus, dari atas piringan jalannya membelok."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kenapa badai berputar?</h2>
+          <p>Bayangkan menggelindingkan bola di atas komidi putar. Orang di luar melihat bolanya lurus. Kamu yang ikut berputar melihatnya membelok.</p>
+          <p>Kita semua ikut berputar bersama Bumi. Jadi dari sini, angin yang menempuh jarak jauh tampak membelok: ke kanan di belahan utara, ke kiri di belahan selatan. Ini disebut efek <b>Coriolis</b>.</p>
+          <p>Di rumus, efek ini masuk sebagai satu gaya luar tambahan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="coriolis" role="img" aria-label="Panah jalur udara menuju pusat tekanan rendah. Di khatulistiwa jalurnya lurus, makin jauh dari khatulistiwa makin melingkar."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Coba pindah lintang</h3>
+          <p>Udara di sekeliling ingin mengisi pusat tekanan rendah. Kalau ia terus dibelokkan, ia masuk sambil berputar.</p>
+          <div class="geseran">
+          <label for="lintang-atur">Lintang: <output id="lintang-nilai" for="lintang-atur"></output></label>
+          <input type="range" id="lintang-atur" min="-30" max="30" value="-6" step="1">
+          <div class="ujung" aria-hidden="true"><span>30° LS</span><span>30° LU</span></div>
+          </div>
+          <p class="bacaan" id="lintang-baca" aria-live="polite"></p>
+          <div class="rumus"><math display="block"><mrow><mtext>kuat belokan</mtext><mo>=</mo><mn>2</mn><mi>Ω</mi><mo>sin</mo><mi>φ</mi></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> dua kali laju putar Bumi (Ω), kali sinus lintang (φ). Di khatulistiwa hasilnya nol.</p>
+          <p class="kecil">Disederhanakan: tekanan, belokan, dan gesekan dianggap selalu seimbang. Badai sungguhan lebih rumit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-lintang" role="img" aria-label="Skema letak beberapa kota di Indonesia terhadap khatulistiwa, dengan jalur lima ratus kilometer di kedua sisinya, dan kapan putaran Bumi terasa."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Kenapa siklon jarang lahir di Indonesia</h3>
+          <p>Siklon biasanya butuh jarak sekitar 500 km dari khatulistiwa supaya belokannya cukup kuat. Kalimantan serta sebagian besar Sumatra dan Sulawesi berada di dalam jalur itu.</p>
+          <p>Jarang bukan berarti tidak pernah. Pada 26 Desember 2001, badai Vamei terbentuk pada 1,4° LU, tidak jauh dari Singapura.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Bagaimana dengan air wastafel?</h3>
+          <p>Air wastafel terlalu kecil dan terlalu cepat habis untuk merasakan putaran Bumi. Arah putarannya ditentukan oleh bentuk wadah dan sisa geraknya.</p>
+          <div class="rumus"><math display="block"><mrow><mi>Ro</mi><mo>=</mo><mfrac><mrow><mrow class="w-arus"><mtext>laju</mtext></mrow></mrow><mrow><mrow class="w-gaya"><mtext>kuat belokan</mtext></mrow><mo>×</mo><mtext>ukuran</mtext></mrow></mfrac></mrow></math></div>
+          <p class="dibaca"><b>Dibaca:</b> seberapa kuat arus dibandingkan dengan putaran Bumi. Kalau jauh di atas 1, putaran Bumi bisa diabaikan.</p>
+          <p class="intinya"><b>Intinya:</b> putaran Bumi hanya terasa pada aliran yang sangat besar dan berlangsung lama.</p>
+          <p class="kecil">Angka ini disebut bilangan Rossby. Contoh wastafel: 0,1 m/s dan 30 cm di lintang 30°. Contoh badai: 10 m/s dan 500 km di lintang 20°.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="komputer" data-nama="Cara komputer menghitung">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="langkah-hitung" role="img" aria-label="Kisi kotak dengan panah kecepatan. Panah dan warna kotaknya berubah setiap langkah hitungan."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Bagaimana komputer menghitungnya?</h2>
+          <p>Komputer membagi ruang menjadi kotak-kotak. Setiap kotak menyimpan satu panah: ke mana dan secepat apa fluida di sana bergerak.</p>
+          <p>Lalu ia melompat sedikit ke depan dalam waktu, berulang-ulang. Setiap lompatan terdiri dari empat pekerjaan, satu untuk setiap bagian rumus. Gulir untuk menjalankannya.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>1. <b class="w-arus">Terbawa arus</b></h3>
+          <p>Setiap kotak bertanya: "Fluida yang ada di sini tadi datang dari mana?" Lalu ia mengambil panah dari tempat asal itu.</p>
+          <p>Sekarang beberapa kotak berwarna. <b class="w-tekanan">Merah</b>: yang keluar lebih banyak. <b class="w-dingin">Biru</b>: yang masuk lebih banyak. Ini melanggar syarat "tidak ada yang hilang", dan akan diperbaiki di langkah 4.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>2. <b class="w-gaya">Gaya luar</b></h3>
+          <p>Tambahkan dorongan. Di contoh ini, fluida di tengah didorong ke atas.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>3. <b class="w-kental">Kekentalan</b></h3>
+          <p>Setiap panah dibuat sedikit lebih mirip dengan tetangganya. Panah yang mencolok menjadi lebih halus.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>4. <b class="w-tekanan">Tekanan</b></h3>
+          <p>Cari tekanan yang tepat di setiap kotak supaya yang masuk sama dengan yang keluar. Warnanya hilang: semua kotak seimbang lagi.</p>
+          <p class="bacaan" id="hitung-baca"></p>
+          <p>Setelah itu kembali ke langkah 1, enam puluh kali untuk setiap detik simulasi.</p>
+          <p class="kecil">Cara ini disebut "stable fluids", dari Jos Stam (1999). Semua simulasi di situs ini memakainya.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-cfl" role="img" aria-label="Deretan kotak. Di atas, fluida berpindah satu kotak setiap lompatan. Di bawah, ia melompati tiga kotak sekaligus."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Kenapa simulasi teliti itu lama</h3>
+          <p>Kalau lompatan waktunya terlalu besar, fluida melewati beberapa kotak tanpa sempat dihitung. Karena itu banyak metode membatasi: paling jauh satu kotak setiap lompatan.</p>
+          <p>Akibatnya, kotak yang dua kali lebih kecil juga butuh lompatan dua kali lebih pendek. Dalam ruang tiga dimensi, pekerjaannya menjadi 16 kali lipat.</p>
+          <p class="intinya"><b>Intinya:</b> komputer menghitung rumusnya sepotong demi sepotong, dan ketelitian dibayar dengan waktu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="batas" data-nama="Yang belum terbukti">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="regang" role="img" aria-label="Sebuah tabung pusaran ditarik memanjang. Makin tipis tabungnya, makin cepat putarannya."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Lalu, apa yang belum diketahui?</h2>
+          <p>Kita bisa memakai rumusnya. Tetapi belum ada jawaban pasti untuk pertanyaan ini: kalau aliran awalnya mulus, apakah ia selalu tetap mulus?</p>
+          <p>Kekhawatirannya ada pada pusaran yang ditarik. Seperti penari es yang merapatkan lengan, pusaran yang memanjang akan menipis dan berputar makin cepat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="d-batas" role="img" aria-label="Tarik-menarik antara penarikan pusaran dan kekentalan, lalu rumus lengkap dengan arti setiap bagiannya."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Bisakah ia lepas kendali?</h3>
+          <p>Tarikan membuat pusaran makin kencang. <b class="w-kental">Kekentalan</b> meredamnya. Kalau tarikan menang terus, kecepatannya bisa tumbuh tanpa batas. Itulah yang disebut <b>blow-up</b>.</p>
+          <p><b>Aliran datar (2D):</b> pusaran tidak bisa ditarik. Sudah terbukti pada 1960-an, alirannya selalu tetap mulus.</p>
+          <p><b>Ruang nyata (3D):</b> pada 1934 Jean Leray membuktikannya untuk kecepatan awal yang cukup kecil. Untuk yang besar, belum ada jawaban yang diterima secara umum.</p>
+          <p>Pada 2026 muncul dua klaim bahwa blow-up bisa terjadi.</p>
+          <p class="status">Status: diklaim, masih diperiksa.</p>
+          <p class="kecil">Diperbarui 24 Desember 2026. Ceritanya ada di <a href="misteri.html#klaim">halaman 3</a>.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Sekarang kamu bisa membacanya</h2>
+          <div class="rumus"><math display="block"><mrow><mi>ρ</mi><mo>(</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi class="vek">u</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mrow class="w-arus"><mi class="vek">u</mi><mo>·</mo><mo>∇</mo><mi class="vek">u</mi></mrow><mo>)</mo></mrow></math></div>
+          <div class="rumus"><math display="block"><mrow><mo>=</mo><mrow class="w-tekanan"><mo>−</mo><mo>∇</mo><mi>p</mi></mrow><mo>+</mo><mrow class="w-kental"><mi>μ</mi><msup><mrow><mo>∇</mo></mrow><mrow><mn>2</mn></mrow></msup><mi class="vek">u</mi></mrow><mo>+</mo><mrow class="w-gaya"><mi class="vek">f</mi></mrow></mrow></math></div>
+          <p>Rumus ini hukum Newton untuk satu kotak kecil fluida. Untuk memakainya, tanyakan bagian mana yang penting dan mana yang boleh dicoret.</p>
+          <p>Di pipa, <b class="w-tekanan">tekanan</b> melawan <b class="w-kental">kekentalan</b>. Di sayap, <b class="w-arus">arus</b> bertukar dengan <b class="w-tekanan">tekanan</b>. Di badai, putaran Bumi ikut bermain. Rumusnya tetap sama.</p>
+          <p><a class="lanjut" href="misteri.html">Lanjut ke halaman 3: Yang Belum Terjawab</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="kaki">
+  <div class="kaki-isi">
+    <section aria-labelledby="jujur">
+      <h2 id="jujur">Mana yang simulasi, mana yang ilustrasi</h2>
+      <dl>
+        <dt>Simulasi 2D</dt>
+        <dd>Dihitung dari persamaan Navier-Stokes di perangkatmu, dalam dua dimensi dan dengan kotak yang kasar. "Potret" berarti simulasinya dihentikan pada satu saat supaya mudah dibandingkan. Sebagai pemeriksaan, pusaran di belakang batang pada Re 250 kami ukur: bilangan Strouhal-nya 0,17, sedangkan rumus dari percobaan memberi 0,18.</dd>
+        <dt>Hitungan sederhana</dt>
+        <dd>Memakai rumus untuk satu gejala, misalnya aliran di pipa atau udara di sekitar tekanan rendah. Ketebalan lapisan batas di gambar diperbesar.</dd>
+        <dt>Ilustrasi</dt>
+        <dd>Digambar untuk menjelaskan gagasan. Gerakannya tidak dihitung dari persamaan Navier-Stokes.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="sumber">
+      <h2 id="sumber">Sumber</h2>
+      <p class="kecil sumber-catatan">Banyak rujukan di sini berupa artikel Wikipedia. Untuk tugas atau penelitian, periksa juga buku ajar mekanika fluida.</p>
+      <ul>
+        <li><a href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/navier-stokes-equation/">NASA, "Navier-Stokes Equation"</a>. Bentuk persamaannya.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Material_derivative">Wikipedia, "Material derivative"</a>. Turunan material.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Reynolds_number">Wikipedia, "Reynolds number"</a>. Definisi, batas laminar dan turbulen di pipa, serta peralihan di pelat datar.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Hagen%E2%80%93Poiseuille_equation">Wikipedia, "Hagen–Poiseuille equation"</a>. Profil parabola, debit, dan syarat berlakunya.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Bernoulli%27s_principle">Wikipedia, "Bernoulli's principle"</a>. Syarat berlakunya.</li>
+        <li><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilw1/">NASA Glenn, teori gaya angkat yang keliru</a>. Anggapan "tiba bersamaan".</li>
+        <li><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/">NASA Glenn, "Lift Equation"</a>. Rumus gaya angkat.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Boundary_layer_thickness">Wikipedia, "Boundary layer thickness"</a>. Tebal lapisan batas laminar.</li>
+        <li><a href="https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_vortex_street">Wikipedia, "Kármán vortex street"</a>. Re 47, kabel yang bernyanyi, dan sirip cerobong. Bilangan Strouhal juga dicek di <a href="https://en.wikipedia.org/wiki/Strouhal_number">halamannya sendiri</a>.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Kolmogorov_microscales">Wikipedia, "Kolmogorov microscales"</a>. Skala terkecil. Jumlah titik hitung dari <a href="https://en.wikipedia.org/wiki/Direct_numerical_simulation">"Direct numerical simulation"</a>.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Coriolis_frequency">Wikipedia, "Coriolis frequency"</a>. Rumus dan laju putar Bumi.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Tropical_cyclogenesis">Wikipedia, "Tropical cyclogenesis"</a>. Jarak 500 km dari khatulistiwa. Vamei dari <a href="https://en.wikipedia.org/wiki/Tropical_Storm_Vamei">"Tropical Storm Vamei"</a>.</li>
+        <li><a href="https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu">Harris, <i>GPU Gems</i> bab 38</a>. Langkah-langkah metode Stam (1999). Makalah aslinya tidak bisa dibuka saat halaman ini ditulis.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Courant%E2%80%93Friedrichs%E2%80%93Lewy_condition">Wikipedia, "Courant–Friedrichs–Lewy condition"</a>. Syarat CFL.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Vorticity_equation">Wikipedia, "Vorticity equation"</a>. Tarikan pusaran, dan bentuknya dalam 2D.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness">Wikipedia, "Navier–Stokes existence and smoothness"</a>. Hasil 2D, Leray 1934, dan status klaim 2026.</li>
+        <li><a href="https://www.engineeringtoolbox.com/water-dynamic-kinematic-viscosity-d_596.html">Engineering ToolBox, kekentalan air</a>. Pada 20 °C. Kekentalan udara dari <a href="https://www.engineeringtoolbox.com/air-absolute-kinematic-viscosity-d_601.html">tabel udaranya</a>.</li>
+      </ul>
+    </section>
+  </div>
+</footer>
+
+<script src="js/fluid.js"></script>
+<script src="js/core.js"></script>
+<script src="js/scenes-sim.js"></script>
+<script src="js/scenes-2d.js"></script>
+<script src="js/teori-sim.js"></script>
+<script src="js/teori-2d.js"></script>
+<script src="js/teori-diagram.js"></script>
+<script src="js/ui-umum.js"></script>
+<script src="js/teori-ui.js"></script>
+</body>
+</html>

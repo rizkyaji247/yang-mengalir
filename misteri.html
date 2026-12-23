@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yang Belum Terjawab | Yang Mengalir</title>
+<meta name="description" content="Misteri Navier-Stokes untuk orang awam: apa itu blow-up, sejauh mana klaim AI tahun 2026, dan kenapa masa depan sulit diramal.">
+<meta name="theme-color" content="#06080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080b'/%3E%3Cpath d='M16 29V19c0-5-6-5-6-10 0-4 7-4 7 0s-3 4-3 1' fill='none' stroke='%23f3ecdf' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;1,400&family=Ysabeau:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/teori.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke isi</a>
+
+<header class="atas">
+  <a class="merek" href="index.html" aria-label="Yang Mengalir, ke halaman pertama">Yang Mengalir</a>
+  <div class="alat">
+    <details class="daftar">
+      <summary><span class="daftar-kata">Bagian</span><span class="daftar-kini" aria-hidden="true"></span></summary>
+      <nav aria-label="Daftar bagian">
+        <ol>
+          <li><a href="#pembuka">Pembuka</a></li>
+          <li><a href="#peta">Peta halaman</a></li>
+          <li><a href="#ledakan">Apa itu blow-up</a></li>
+          <li><a href="#klaim">Apakah AI sudah menjawab</a></li>
+          <li><a href="#masa-depan">Melihat masa depan</a></li>
+          <li><a href="#penutup">Penutup</a></li>
+          <li class="ke-halaman"><a href="index.html">Halaman 1: Yang Mengalir</a></li>
+          <li><a href="teori.html">Halaman 2: Membaca Rumusnya</a></li>
+        </ol>
+      </nav>
+    </details>
+    <button type="button" class="tombol-animasi" id="animasi">Matikan animasi</button>
+  </div>
+</header>
+
+<main id="isi">
+
+<section class="adegan" id="pembuka" data-nama="Pembuka">
+  <div class="panggung">
+    <canvas data-scene="m-pusat" role="img" aria-label="Garis-garis aliran berpilin menuju satu titik terang. Makin dekat ke titik itu, makin cepat geraknya."></canvas>
+    <p class="jenis">Ilustrasi</p>
+  </div>
+  <div class="cerita">
+    <div class="langkah judul-utama">
+      <div class="narasi">
+        <h1>Yang Belum Terjawab</h1>
+        <p class="anak-judul">Satu pertanyaan, dua klaim besar, dan sejauh mana kita bisa melihat ke depan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="peta" data-nama="Peta halaman">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-peta" role="img" aria-label="Peta halaman: tiga pertanyaan tentang ledakan, klaim AI, dan masa depan."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Tiga pertanyaan</h2>
+          <p>Di <a href="index.html">halaman 1</a> kamu melihat apa yang mengatur aliran. Di <a href="teori.html">halaman 2</a> kamu membaca rumusnya. Sekarang kita ke tepinya: hal-hal yang belum selesai.</p>
+          <p>Tidak ada rumus yang harus dihafal di sini. Hampir setiap bagian ditutup dengan <b>Intinya</b>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ledakan" data-nama="Apa itu blow-up">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-mulus" role="img" aria-label="Dua garis. Yang satu naik turun dengan halus, yang satu lagi melonjak tanpa batas di satu titik."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Apa artinya mulus?</h2>
+          <p>Bayangkan naik sepeda di jalan yang halus. Ada tanjakan dan turunan, tetapi tidak ada tebing yang muncul tiba-tiba.</p>
+          <p>Aliran disebut <b>mulus</b> kalau kecepatannya berubah seperti itu: bisa cepat, bisa pelan, tetapi tidak pernah melompat dan tidak pernah tak hingga.</p>
+          <p>Kalau di satu titik kecepatannya tumbuh tanpa batas, itu namanya <b>blow-up</b>, atau ledakan. Bukan ledakan api, melainkan angka yang meledak.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Pertanyaannya</h3>
+          <p>Mulai dengan aliran yang mulus, lalu biarkan rumus Navier-Stokes berjalan. Apakah alirannya mulus selamanya? Atau ada yang suatu saat meledak?</p>
+          <p>Untuk aliran datar (2D), jawabannya sudah lama diketahui: selalu mulus. Untuk ruang nyata (3D), itulah misterinya.</p>
+          <p class="intinya"><b>Intinya:</b> kita punya rumusnya, tetapi belum ada jawaban yang diterima luas apakah rumus itu selalu memberi jawaban yang masuk akal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-ganda" role="img" aria-label="Grafik ukuran terhadap waktu. Titik-titiknya naik makin rapat menuju garis dua jam."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Tak hingga, dalam waktu singkat?</h2>
+          <p>Kedengarannya mustahil. Coba bayangkan sesuatu yang terus menjadi dua kali lipat.</p>
+          <p>Lipatan pertama butuh 1 jam. Yang kedua setengah jam. Yang ketiga seperempat jam. Setiap lipatan butuh separuh waktu sebelumnya.</p>
+          <p>Jumlah waktunya tidak pernah lewat dari <b>2 jam</b>, padahal lipatannya tidak ada habisnya.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Coba lipat gandakan</h3>
+          <div class="geseran">
+          <label for="lipat-atur">Jumlah lipatan: <output id="lipat-nilai" for="lipat-atur"></output></label>
+          <input type="range" id="lipat-atur" min="1" max="20" value="4" step="1">
+          <div class="ujung" aria-hidden="true"><span>1</span><span>20</span></div>
+          </div>
+          <p class="bacaan" id="lipat-baca"></p>
+          <p>Garis putus-putus menunjukkan pertumbuhan biasa: dua kali lipat setiap jam. Ia juga membesar, tetapi pada jam ke-2 baru empat kali.</p>
+          <p class="intinya"><b>Intinya:</b> blow-up terjadi kalau setiap pembesaran berlangsung makin cepat dari yang sebelumnya.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-skala" role="img" aria-label="Tiga pusaran yang makin kecil dan makin cepat, dengan batang energi yang makin pendek."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kenapa ini sulit dibuktikan?</h2>
+          <p>Ada satu hal yang pasti: tanpa dorongan dari luar, energi gerak total sebuah aliran tidak pernah bertambah. Kekentalan malah terus mengurangi.</p>
+          <p>Jadi mestinya aman? Belum tentu. Energi totalnya terbatas, tetapi ia masih bisa <b>berkumpul</b> di tempat yang makin sempit.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Kecil, cepat, dan murah</h3>
+          <p>Ambil satu pusaran. Buat ukurannya separuh dan putarannya dua kali lebih cepat. Energi yang dibutuhkan ternyata cuma <b>separuhnya</b>, karena ruang yang harus digerakkan jauh lebih kecil.</p>
+          <p><b class="w-kental">Kekentalan</b> juga tidak otomatis menang. Bilangan Reynolds-nya tetap sama: ukurannya separuh, lajunya dua kali.</p>
+          <p class="intinya"><b>Intinya:</b> hukum energi tidak melarang pusaran yang makin kecil dan makin kencang. Diperlukan alasan lain, dan alasan itulah yang dicari.</p>
+          <details class="hitung"><summary>Hitung: kenapa energinya separuh?</summary><div><p>Energi gerak sebanding dengan laju kuadrat dikali volume. Laju dua kali: 2 × 2 = 4 kali. Ukuran separuh di tiga arah: volumenya 1/8.</p><p>4 × 1/8 = 1/2.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-nyata" role="img" aria-label="Air diperbesar terus sampai terlihat molekulnya, lalu dua daftar: yang tidak berubah dan yang jadi lebih jelas."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Jadi, air di gelasku bisa meledak?</h2>
+          <p>Tidak. Rumus Navier-Stokes menganggap air itu mulus, seolah bisa dibagi terus tanpa akhir. Air sungguhan terbuat dari molekul.</p>
+          <p>Kalau pusarannya makin kecil, suatu saat ukurannya mendekati molekul. Jauh sebelum angkanya tak hingga, rumusnya sudah tidak cocok lagi dipakai.</p>
+          <p class="intinya"><b>Intinya:</b> blow-up berarti rumusnya yang kehabisan akal, bukan airnya yang meledak.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Lalu, kenapa penting?</h3>
+          <p>Pesawat tetap terbang dan ramalan cuaca tetap jalan, apa pun jawabannya. Komputer sudah lama menghitung jawaban yang mendekati.</p>
+          <p>Yang dicari adalah batasnya: sampai di mana rumus ini boleh dipercaya. Cara berpikir baru untuk menjawabnya bisa berguna di soal lain.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="klaim" data-nama="Apakah AI sudah menjawab">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-soal" role="img" aria-label="Dua cara menjawab: membuktikan semua aliran mulus, atau menemukan satu aliran yang meledak. Lalu aliran dengan dorongan dan tanpa dorongan."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Soal berhadiah satu juta dolar</h2>
+          <p>Sejak tahun 2000, Clay Mathematics Institute menawarkan US$1 juta untuk jawabannya. Ada dua cara menjawab.</p>
+          <p><b>Selalu mulus:</b> buktikan untuk semua aliran, tanpa kecuali.</p>
+          <p><b>Bisa meledak:</b> temukan satu contoh saja, lalu buktikan bahwa ia benar-benar meledak.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Perbedaan kecil yang penting</h3>
+          <p>Untuk cara kedua, soal resminya membolehkan <b class="w-gaya">gaya dari luar</b>, asalkan dorongannya juga mulus.</p>
+          <p>Banyak peneliti lebih penasaran pada versi tanpa dorongan: bisakah aliran meledak <b>sendiri</b>?</p>
+          <p>Ingat perbedaan ini, karena dua klaim pada tahun 2026 berbeda tepat di sini.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-klaim" role="img" aria-label="Dua daftar periksa untuk dua klaim. Beberapa baris sudah tercentang, beberapa masih kosong."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Klaim pertama: dengan dorongan</h2>
+          <p>Pada 8 September 2026, OpenAI mengumumkan bukti bahwa aliran 3D bisa meledak kalau didorong dengan pola tertentu. Buktinya dikerjakan oleh sistem AI mereka.</p>
+          <p>Clay menyambutnya dengan antusias dan menulis bahwa soalnya "tampaknya" sudah terjawab, tetapi pemeriksaannya sengaja tidak terburu-buru. OpenAI menyatakan tidak akan mengambil hadiahnya.</p>
+          <p class="status">Status: diklaim, masih diperiksa.</p>
+          <p class="kecil">Diperbarui 24 Desember 2026.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Klaim kedua: tanpa dorongan</h3>
+          <p>Pada 20 November 2026, Tristan Buckmaster dari New York University dan Levent Alpöge dari Anthropic mengumumkan klaim yang lebih kuat: aliran bisa meledak sendiri.</p>
+          <p>Buktinya juga banyak dibantu AI. Satu bagian hitungannya belum dibuka, jadi orang lain belum bisa memeriksa semuanya. Matematikawan Terence Tao menilai strateginya cukup jelas, tetapi tulisannya masih perlu dirapikan.</p>
+          <p class="status">Status: diklaim, belum diverifikasi.</p>
+          <p class="kecil">Diperbarui 24 Desember 2026.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-bukti" role="img" aria-label="Rantai langkah bukti yang dicentang satu per satu, lalu celah antara soal dalam bahasa manusia dan soal dalam kode."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Bagaimana komputer memeriksa bukti?</h2>
+          <p>Bukti matematika adalah rantai langkah. Setiap langkah harus mengikuti langkah sebelumnya. Satu mata rantai putus, semuanya gugur.</p>
+          <p>Program seperti <b>Lean</b> memeriksa mata rantai itu satu per satu. Ia tidak lelah dan tidak melompat. Kedua klaim tadi memakai Lean.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Lalu, kenapa belum selesai?</h3>
+          <p>Lean memastikan langkahnya benar. Ia tidak tahu apakah <b>soal</b> yang ditulis dalam kode sama dengan soal yang kita maksud. Itu harus dibaca manusia.</p>
+          <p>Sebuah makalah pada Oktober 2026 berpendapat bahwa kode Lean milik OpenAI tidak cocok dengan bukti yang ditulis dalam bahasa manusia. Itu belum berarti buktinya salah, tetapi masih harus diperiksa.</p>
+          <p class="intinya"><b>Intinya:</b> komputer bisa memeriksa jawabannya. Manusia tetap harus memastikan pertanyaannya.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-sabar" role="img" aria-label="Empat garis waktu: teorema empat warna, dugaan Kepler, dugaan Poincaré, dan Navier-Stokes yang masih terbuka."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Bukti besar memang lama diperiksa</h2>
+          <p><b>Empat warna.</b> Bukti dengan komputer diumumkan pada 1976. Versi yang diperiksa langkah demi langkah oleh komputer baru ada pada 2005.</p>
+          <p><b>Kepler.</b> Diumumkan pada 1998. Para penelaah hanya berani bilang 99% yakin. Bukti lengkap yang diperiksa komputer terbit pada 2017.</p>
+          <p><b>Poincaré.</b> Buktinya muncul pada 2002 dan 2003, hadiahnya diputuskan pada 2010. Sejauh ini, hanya soal ini yang dinyatakan terpecahkan oleh Clay.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-tangga" role="img" aria-label="Lima anak tangga dari diumumkan sampai diterima. Penanda ada di anak tangga kedua."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Jadi, kita ada di mana?</h3>
+          <p>Clay baru mempertimbangkan sebuah jawaban kalau tiga syarat terpenuhi: terbit di tempat yang diakui, sudah lewat dua tahun sejak terbit, dan diterima luas oleh para matematikawan.</p>
+          <p>Di halaman Clay, soal ini masih ditandai "Active".</p>
+          <p class="intinya"><b>Intinya:</b> AI sudah menghasilkan klaim yang serius. Menyebutnya "sudah dipecahkan" masih terlalu cepat.</p>
+          <p class="kecil">Diperbarui 24 Desember 2026. Bagian ini bisa cepat berubah, jadi cek juga <a href="#sumber">sumbernya</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="masa-depan" data-nama="Melihat masa depan">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-iblis" role="img" aria-label="Banyak titik dengan panah geraknya. Jalurnya diteruskan ke masa lalu dan masa depan."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kalau tahu semuanya, bisakah kita melihat masa depan?</h2>
+          <p>Pada 1814, Pierre-Simon Laplace membayangkan sosok yang tahu posisi dan gerak setiap benda di alam semesta. Dengan hukum Newton, sosok itu bisa menghitung seluruh masa depan, juga masa lalu.</p>
+          <p>Navier-Stokes adalah hukum Newton untuk fluida. Jadi untuk cuaca, impian itu terdengar masuk akal. Masalahnya ada di kata "tahu semuanya".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-kembar" role="img" aria-label="Dua simulasi asap berdampingan. Awalnya terlihat sama, lalu bentuknya berbeda."></canvas>
+      <p class="jenis">Potret simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Dua asap kembar</h2>
+          <p>Dua simulasi ini memakai rumus yang sama persis. Satu-satunya perbedaan: sumber asap di kanan digeser sedikit sekali, setengah per seribu dari tinggi gambar.</p>
+          <p>Di awal, keduanya nyaris tidak bisa dibedakan.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Beberapa saat kemudian</h3>
+          <p>Bentuknya sudah berbeda. Tidak ada yang acak di sini, dan tidak ada yang salah hitung. Selisih kecil tadi terbawa arus dan ikut membesar.</p>
+          <p class="intinya"><b>Intinya:</b> aturannya pasti, tetapi selisih kecil di awal bisa menjadi perbedaan besar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-lorenz" role="img" aria-label="Dua garis yang awalnya berimpit, lalu berpisah. Titik pisahnya bergeser sesuai ketelitian awal."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Tiga angka yang hilang</h2>
+          <p>Pada 1961, ahli cuaca Edward Lorenz mengulang sebuah hitungan komputer. Supaya cepat, ia mengetik 0,506, padahal angka aslinya 0,506127.</p>
+          <p>Awalnya hasilnya sama. Lalu keduanya berpisah, sampai tidak mirip sama sekali. Dari sinilah lahir istilah <b>efek kupu-kupu</b>.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Bagaimana kalau kita ukur lebih teliti?</h3>
+          <div class="geseran">
+          <label for="teliti-atur">Salah ukur di awal: <output id="teliti-nilai" for="teliti-atur"></output></label>
+          <input type="range" id="teliti-atur" min="1" max="8" value="3" step="1">
+          <div class="ujung" aria-hidden="true"><span>besar</span><span>kecil</span></div>
+          </div>
+          <p class="bacaan" id="teliti-baca"></p>
+          <p>Perhatikan titik pisahnya. Setiap kali pengukurannya <b>10 kali</b> lebih teliti, waktunya hanya <b>bertambah</b> sedikit, bukan menjadi 10 kali lebih lama.</p>
+          <p class="intinya"><b>Intinya:</b> mengukur lebih teliti memang membantu, tetapi keuntungannya cepat habis.</p>
+          <p class="kecil">Dihitung dari model mainan Lorenz tahun 1963, bukan dari cuaca sungguhan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-ramal" role="img" aria-label="Banyak garis ramalan yang menyebar, lalu batas hari, lalu dua cara meramal."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Lalu, bagaimana cuaca diramal?</h2>
+          <p>Karena keadaan awal tidak pernah diketahui persis, pusat cuaca tidak menghitung sekali saja. Mereka menghitung berkali-kali, dengan awal yang dibuat sedikit berbeda.</p>
+          <p>Kalau 7 dari 10 hitungan berakhir hujan, peluang hujannya sekitar 70%.</p>
+          <p class="intinya"><b>Intinya:</b> ramalan yang jujur bukan satu jawaban, tetapi peluang.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Seberapa jauh?</h3>
+          <p>Kemajuannya nyata. Menurut badan cuaca Inggris, ramalan 4 hari sekarang seteliti ramalan 1 hari pada 30 tahun lalu.</p>
+          <p>Sebuah penelitian tahun 2019 memperkirakan batasnya rata-rata sekitar <b>dua minggu</b> untuk cuaca harian. Sebagian peneliti lain meragukan bahwa batas itu mutlak.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Apakah AI bisa melihat lebih jauh?</h3>
+          <p>Sejak Februari 2025, pusat cuaca Eropa (ECMWF) juga memakai model AI. Model ini belajar dari catatan cuaca masa lalu, tidak menghitung rumusnya kotak demi kotak.</p>
+          <p>Pada sebagian ukuran, hasilnya sampai 20% lebih baik, dengan energi sekitar seribu kali lebih hemat. Tetapi ia berangkat dari pengukuran hari ini yang sama, jadi selisih di awal tetap ada.</p>
+          <p class="intinya"><b>Intinya:</b> AI membuat ramalan lebih cepat dan sering lebih baik. Ia tidak menghapus ketidakpastian di awal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-penggaris" role="img" aria-label="Penggaris waktu dari dua detik sampai lima juta tahun."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Setiap hal punya batasnya sendiri</h2>
+          <p>Yang kacau bukan hanya cuaca. Bedanya ada pada waktu: seberapa cepat selisih kecil membesar.</p>
+          <p>Gerhana bisa dihitung sampai jauh ke depan, karena di tata surya selisih kecil butuh jutaan tahun untuk membesar. Pada fluida yang bergolak, cukup beberapa detik.</p>
+          <p class="kecil">Angkanya adalah <i>waktu Lyapunov</i>: lama yang dibutuhkan sebuah selisih untuk menjadi kira-kira 2,7 kali lipat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-dadu" role="img" aria-label="Satu dadu dengan tanda tanya, dan diagram batang dari enam ribu lemparan yang hampir sama tinggi."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Tidak bisa ditebak, tetapi tidak gelap</h3>
+          <p>Kamu tidak bisa menebak satu lemparan dadu. Tetapi dari 6.000 lemparan, kamu tahu setiap angka akan muncul kira-kira 1.000 kali.</p>
+          <p>Fluida mirip begitu. Kita tidak bisa menebak setiap pusaran, tetapi rata-ratanya sering bisa dihitung: gaya angkat sayap, debit pipa, atau suhu rata-rata suatu musim.</p>
+          <p class="intinya"><b>Intinya:</b> masa depan yang rinci cepat kabur. Pola besarnya bertahan lebih lama.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="penutup" data-nama="Penutup">
+  <div class="adegan berpanel">
+    <div class="panggung">
+      <canvas data-scene="m-tutup" role="img" aria-label="Tiga jawaban singkat, lalu benang asap dupa yang lurus di bawah, berkelok di tengah, dan pecah di atas."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kalau temanmu bertanya</h2>
+          <p><b>Bisakah rumusnya meledak?</b> Untuk aliran datar tidak. Untuk ruang nyata, ada dua klaim bahwa bisa, dan keduanya masih diperiksa.</p>
+          <p><b>Apakah AI sudah menjawabnya?</b> AI membantu membuat kedua klaim itu. Belum ada yang diterima secara resmi.</p>
+          <p><b>Bisakah kita melihat masa depan?</b> Bisa, sebagian. Makin jauh dan makin rinci, makin kabur.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Kembali ke benang asap</h2>
+          <p>Di dekat bara, asapnya lurus, dan kita bisa menghitungnya. Sedikit di atasnya, ia berkelok, dan kita masih bisa menebaknya. Lebih tinggi lagi, ia pecah, dan yang tersisa hanya peluang.</p>
+          <p>Semuanya diatur oleh satu rumus yang sama. Mengetahui aturannya ternyata tidak sama dengan mengetahui segalanya.</p>
+          <p><a class="lanjut" href="index.html">Kembali ke awal</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="kaki">
+  <div class="kaki-isi">
+    <section aria-labelledby="jujur">
+      <h2 id="jujur">Mana yang simulasi, mana yang ilustrasi</h2>
+      <dl>
+        <dt>Simulasi 2D (potret)</dt>
+        <dd>Dua asap kembar dihitung dari persamaan Navier-Stokes di perangkatmu, dalam dua dimensi, lalu dihentikan pada satu saat. Bentuknya bisa sedikit berbeda di setiap perangkat.</dd>
+        <dt>Hitungan sederhana</dt>
+        <dd>Lipatan waktu, model Lorenz, dan lemparan dadu dihitung langsung di halaman ini.</dd>
+        <dt>Ilustrasi</dt>
+        <dd>Digambar untuk menjelaskan gagasan. Pilinan di pembuka adalah gambaran bebas tentang blow-up, bukan hasil hitungan.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="sumber">
+      <h2 id="sumber">Sumber</h2>
+      <ul>
+        <li><a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Fefferman, soal resmi Clay</a>. Empat pernyataan yang bisa dibuktikan, hasil 2D, dan bolehnya gaya luar.</li>
+        <li><a href="https://www.claymath.org/news/navier-stokes-announcement/">Clay Mathematics Institute, "Navier-Stokes Announcement" (September 2026)</a>. Kata "tampaknya" adalah terjemahan dari "apparently".</li>
+        <li><a href="https://www.claymath.org/millennium-problems/rules/">Clay Mathematics Institute, aturan hadiah</a>. Tiga syaratnya. Status "Active" dilihat di <a href="https://www.claymath.org/millennium/navier-stokes-equation/">halaman soalnya</a> pada 24 Desember 2026.</li>
+        <li><a href="https://openai.com/index/navier-stokes-solution/">OpenAI (8 September 2026)</a>. Pengumuman dari pihak yang mengklaim.</li>
+        <li><a href="https://www.scientificamerican.com/article/did-openai-solve-the-wrong-navier-stokes-problem/"><i>Scientific American</i> (21 September 2026)</a>. Perbedaan versi dengan dan tanpa gaya luar.</li>
+        <li><a href="https://github.com/tristanbuckmaster/navier-stokes">Alpöge dan Buckmaster, makalah dan kodenya (20 November 2026)</a>. Mereka menulis bahwa data hitungannya akan dibuka kemudian.</li>
+        <li><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">Terence Tao, blog (20 November 2026)</a>. Penilaian awal atas klaim kedua.</li>
+        <li><a href="https://arxiv.org/abs/2612.09131">Newton, Gibbon, dan Sreenivasan (Desember 2026)</a>. Ulasan kedua klaim, termasuk perbedaan antara matematika dan air sungguhan.</li>
+        <li><a href="https://arxiv.org/abs/2610.08144">"Navier-Stokes lost in translation" (Oktober 2026)</a>. Batas pemeriksaan dengan Lean. Kami membaca ringkasannya saja.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Four_color_theorem">Wikipedia, "Four color theorem"</a>. Juga <a href="https://en.wikipedia.org/wiki/Kepler_conjecture">"Kepler conjecture"</a> dan <a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems">"Millennium Prize Problems"</a>.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Laplace%27s_demon">Wikipedia, "Laplace's demon"</a>. Gagasan tahun 1814.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Edward_Norton_Lorenz">Wikipedia, "Edward Norton Lorenz"</a>. Cerita pembulatan tahun 1961 dan makalah 1963.</li>
+        <li><a href="https://ourworldindata.org/weather-forecasts">Our World in Data, "Weather forecasts"</a>. Kemajuan ramalan, mengutip Met Office.</li>
+        <li><a href="https://www.psu.edu/news/research/story/predictability-limit-scientists-find-bounds-weather-forecasting">Penn State (2019)</a>. Batas sekitar dua minggu. Keraguan atas batas itu: <a href="https://mdpi.com/2073-4433/15/7/837">Shen dkk. (2024)</a>.</li>
+        <li><a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational">ECMWF (25 Februari 2025)</a>. Model cuaca AI yang dipakai sehari-hari.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Lyapunov_time">Wikipedia, "Lyapunov time"</a>. Angka pada penggaris waktu.</li>
+      </ul>
+    </section>
+  </div>
+</footer>
+
+<script src="js/fluid.js"></script>
+<script src="js/core.js"></script>
+<script src="js/scenes-sim.js"></script>
+<script src="js/scenes-2d.js"></script>
+<script src="js/teori-sim.js"></script>
+<script src="js/teori-diagram.js"></script>
+<script src="js/misteri.js"></script>
+<script src="js/ui-umum.js"></script>
+<script src="js/misteri-ui.js"></script>
+</body>
+</html>

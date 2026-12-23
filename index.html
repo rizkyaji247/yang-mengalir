@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yang Mengalir: satu rumus di balik asap, cair, dan badai</title>
+<meta name="description" content="Mengenal persamaan Navier-Stokes tanpa latar belakang fisika: apa itu fluida, empat hal yang mengatur aliran, dan contohnya di sekitarmu.">
+<meta name="theme-color" content="#06080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080b'/%3E%3Cpath d='M16 29V19c0-5-6-5-6-10 0-4 7-4 7 0s-3 4-3 1' fill='none' stroke='%23f3ecdf' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;1,400&family=Ysabeau:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke isi</a>
+
+<header class="atas">
+  <a class="merek" href="#pembuka">Yang Mengalir</a>
+  <div class="alat">
+    <details class="daftar">
+      <summary><span class="daftar-kata">Bagian</span><span class="daftar-kini" aria-hidden="true"></span></summary>
+      <nav aria-label="Daftar bagian">
+        <ol>
+          <li><a href="#pembuka">Asap dupa</a></li>
+          <li><a href="#akrab">Kamu sudah mengenalnya</a></li>
+          <li><a href="#fluida">Apa itu fluida</a></li>
+          <li><a href="#hukum">Apa itu Navier-Stokes</a></li>
+          <li><a href="#empat">Empat pengatur aliran</a></li>
+          <li><a href="#coba">Coba sendiri</a></li>
+          <li><a href="#rumus">Rumusnya</a></li>
+          <li><a href="#kasus">Tebak dulu</a></li>
+          <li><a href="#sejarah">Sejarah singkat</a></li>
+          <li><a href="#salah-paham">Salah paham</a></li>
+          <li><a href="#penutup">Penutup</a></li>
+          <li class="ke-halaman"><a href="teori.html">Halaman 2: Membaca Rumusnya</a></li>
+          <li><a href="misteri.html">Halaman 3: Yang Belum Terjawab</a></li>
+        </ol>
+      </nav>
+    </details>
+    <button type="button" class="tombol-animasi" id="animasi">Matikan animasi</button>
+  </div>
+</header>
+
+<main id="isi">
+
+<!-- 1. PEMBUKA -->
+<section class="adegan" id="pembuka" data-nama="Asap dupa">
+  <div class="panggung">
+    <canvas data-scene="dupa" role="img" aria-label="Asap dupa naik dari bara. Bagian bawahnya lurus dan tenang, lalu makin ke atas makin meliuk dan pecah berantakan."></canvas>
+    <p class="jenis">Simulasi 2D</p>
+  </div>
+  <div class="cerita">
+    <div class="langkah judul-utama">
+      <div class="narasi">
+        <h1>Yang Mengalir</h1>
+        <p class="anak-judul">Satu rumus di balik asap, cair, dan badai.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <p>Sebatang dupa menyala di kamar yang sunyi. Asapnya naik setipis benang, lurus, seolah tahu ke mana harus pergi.</p>
+        <p>Lalu, tanpa ada yang menyentuhnya, benang itu goyah, melipat, dan pecah.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h2>Kenapa asap awalnya tenang, lalu kacau?</h2>
+        <p>Jawabannya ada di halaman ini. Kamu tidak perlu bisa fisika atau matematika untuk mengikutinya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. AKRAB -->
+<section class="adegan" id="akrab" data-nama="Kamu sudah mengenalnya">
+  <div class="panggung">
+    <canvas data-scene="akrab" role="img" aria-label="Empat aliran bergantian: susu berputar di dalam kopi, sungai melewati batu, embusan napas, dan angin melewati atap rumah."></canvas>
+    <p class="jenis">Simulasi 2D</p>
+  </div>
+  <div class="cerita">
+    <div class="langkah">
+      <div class="narasi">
+        <h2>Kamu sudah mengenalnya</h2>
+        <p>Mungkin tadi pagi kamu melihatnya di dalam cangkir.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Susu di kopi</h3>
+        <p>Susu tidak langsung bercampur. Ia ditarik menjadi pita, dilipat, lalu ditarik lagi, sampai akhirnya warnanya rata.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Sungai</h3>
+        <p>Air terbelah di depan batu, lalu berputar-putar di belakangnya. Batunya diam, tapi airnya sibuk.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Napas</h3>
+        <p>Di udara dingin, embusan napasmu terlihat sebagai awan kecil. Ia melaju, menggulung, lalu hilang.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Angin</h3>
+        <p>Angin menabrak atap, naik, lalu jatuh berputar di sisi lain.</p>
+        <p>Kopi, sungai, napas, dan angin tampak berbeda. Tapi keempat gambar barusan dibuat oleh satu program yang sama, dengan aturan yang sama. Hanya bahan dan tempatnya yang diganti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FLUIDA -->
+<section class="adegan" id="fluida" data-nama="Apa itu fluida">
+  <div class="panggung">
+    <canvas data-scene="geser" role="img" aria-label="Dua balok didorong dari atas. Balok padat miring sedikit lalu berhenti. Balok fluida terus bergeser selama didorong."></canvas>
+    <p class="jenis">Ilustrasi</p>
+  </div>
+  <div class="cerita">
+    <div class="langkah">
+      <div class="narasi">
+        <h2>Apa yang membuat sesuatu bisa mengalir?</h2>
+        <p>Bayangkan dua balok. Yang atas seperti agar-agar, yang bawah seperti air. Permukaan keduanya didorong ke samping, sama kuat.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Benda padat melawan</h3>
+        <p>Balok padat miring sedikit, lalu berhenti. Bagian dalamnya saling menahan. Begitu dorongannya dilepas, ia kembali ke bentuk semula.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Fluida terus bergeser</h3>
+        <p>Balok air tidak punya bentuk untuk dipertahankan. Selama didorong, lapisannya terus bergeser, sekecil apa pun dorongannya.</p>
+        <p>Benda yang bersifat begini disebut <strong>fluida</strong>, artinya zat yang bisa mengalir.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Gas juga fluida</h3>
+        <p>Udara lebih renggang daripada air, tapi sifatnya sama: didorong sedikit saja, ia bergeser terus.</p>
+        <p>Jadi asap, angin, dan napasmu termasuk fluida, sama seperti air, madu, dan darah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. HUKUM -->
+<section class="adegan" id="hukum" data-nama="Apa itu Navier-Stokes">
+  <div class="panggung">
+    <canvas data-scene="tetes" role="img" aria-label="Satu tetes air bercahaya hanyut di antara ribuan garis aliran. Beberapa jalur bertanda tanya menunjukkan kemungkinan arahnya."></canvas>
+    <p class="jenis">Ilustrasi</p>
+  </div>
+  <div class="cerita">
+    <div class="langkah">
+      <div class="narasi">
+        <h2>Sedetik lagi, ia ada di mana?</h2>
+        <p>Bayangkan satu tetes air di sungai, lalu ikuti dengan matamu. Bisakah kamu menebak posisinya sedetik lagi?</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Tergantung siapa yang mendorongnya</h3>
+        <p>Isaac Newton memberi aturannya: gerak sebuah benda hanya berubah kalau ada yang mendorong atau menariknya. Bola baru melaju setelah ditendang.</p>
+        <p>Tetes air juga begitu. Bedanya, yang mendorongnya adalah air di sekelilingnya.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Semua saling mendorong</h3>
+        <p>Tetes itu balas mendorong tetangganya. Tetangganya mendorong tetangga lain. Untuk menebak satu tetes, kamu harus menebak semuanya sekaligus.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Satu aturan, berlaku di setiap titik</h3>
+        <p>Itulah <strong>persamaan Navier-Stokes</strong>: hukum gerak Newton untuk sesuatu yang mengalir, berlaku di setiap titik pada saat yang sama.</p>
+        <p>Namanya diambil dari dua orang, Claude-Louis Navier dan George Stokes. Kita akan bertemu mereka nanti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. EMPAT -->
+<section id="empat" data-nama="Empat pengatur aliran">
+  <div class="layar-kata">
+    <h2>Empat hal yang mengatur aliran</h2>
+    <p class="daftar-empat">
+      <a class="w-arus" href="#arus">Terbawa arus</a>
+      <a class="w-tekanan" href="#tekanan">Tekanan</a>
+      <a class="w-kental" href="#kental">Kekentalan</a>
+      <a class="w-gaya" href="#gaya">Gaya luar</a>
+    </p>
+    <p class="pengantar">Setiap aliran yang kamu lihat tadi adalah hasil tarik-menarik keempatnya. Ingat warnanya, karena nanti muncul lagi.</p>
+  </div>
+
+  <div class="adegan" id="arus">
+    <div class="panggung">
+      <canvas data-scene="arus" role="img" aria-label="Pasangan pusaran berwarna sian meluncur sendiri menyeberangi layar, membawa gumpalan warnanya."></canvas>
+      <p class="jenis">Simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3 class="besar w-arus">Terbawa arus</h3>
+          <p>Aliran ikut membawa geraknya sendiri.</p>
+          <p>Gumpalan ini hanya didorong sebentar di awal. Setelah itu tidak ada yang mendorongnya lagi. Ia terus melaju karena air yang bergerak menyeret gerakan itu bersamanya.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h4>Di sekitarmu</h4>
+          <p>Cincin asap meluncur melintasi ruangan, jauh setelah tiupannya selesai.</p>
+          <p>Pusaran di belakang perahu masih berjalan ketika perahunya sudah lewat.</p>
+          <p class="inti">Bagian inilah yang paling sering membuat aliran menjadi rumit: gerak mengubah gerak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adegan" id="tekanan">
+    <div class="panggung">
+      <canvas data-scene="tekanan" role="img" aria-label="Butiran berdesakan di sisi kiri yang bertekanan tinggi, lalu menyembur lewat celah ke sisi kanan yang bertekanan rendah."></canvas>
+      <p class="jenis">Ilustrasi</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3 class="besar w-tekanan">Tekanan</h3>
+          <p>Fluida terdorong dari tempat yang tekanannya tinggi ke tempat yang tekanannya rendah.</p>
+          <p>Tekanan mirip suasana berdesakan di dalam bus. Begitu pintu dibuka, orang terdorong ke arah yang lebih lega.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h4>Di sekitarmu</h4>
+          <p>Ban bocor mendesis karena udara di dalamnya lebih berdesakan daripada udara di luar.</p>
+          <p>Saat kamu menyedot lewat sedotan, tekanan di mulutmu turun. Udara luar menekan permukaan minuman dan mendorongnya naik.</p>
+          <p class="inti">Yang menggerakkan adalah selisih tekanannya. Kalau di mana-mana sama, tidak ada dorongan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adegan" id="kental">
+    <div class="panggung">
+      <canvas data-scene="kental" role="img" aria-label="Dua aliran didorong sama kuat. Pada yang encer, lapisan tengah tetap jauh lebih cepat. Pada yang kental, perbedaannya cepat merata dan hilang."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3 class="besar w-kental">Kekentalan</h3>
+          <p>Kekentalan adalah gesekan di dalam fluida. Ia meredam perbedaan kecepatan.</p>
+          <p>Di kedua aliran ini, hanya lapisan tengah yang didorong. Pada yang encer, lapisan tengah melaju sendirian. Pada yang kental, ia menyeret tetangganya, dan tetangganya balik mengeremnya.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h4>Di sekitarmu</h4>
+          <p>Madu turun dari sendok sebagai satu tali yang rapi. Air langsung memercik.</p>
+          <p>Kopi yang kamu aduk akhirnya berhenti berputar sendiri. Gesekan di dalamnya, dan dengan dinding cangkir, menghabiskan geraknya.</p>
+          <p class="inti">Kekentalan bekerja seperti perapi: yang terlalu cepat ditahan, yang tertinggal ditarik.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adegan" id="gaya">
+    <div class="panggung">
+      <canvas data-scene="gaya" role="img" aria-label="Tinta hijau yang lebih berat daripada air turun dari atas layar, bercabang menjadi bentuk seperti jamur dan akar."></canvas>
+      <p class="jenis">Simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h3 class="besar w-gaya">Gaya luar</h3>
+          <p>Ini semua tarikan atau dorongan yang datang dari luar aliran. Yang paling sering kita temui adalah gravitasi.</p>
+          <p>Tinta ini sedikit lebih berat daripada air di sekitarnya. Gravitasi menariknya turun, dan bentuk-bentuk ini muncul sepanjang jalan.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h4>Di sekitarmu</h4>
+          <p>Sungai mengalir ke hilir karena gravitasi menariknya ke tempat yang lebih rendah.</p>
+          <p>Udara di atas lilin naik karena ia lebih ringan. Udara dingin yang lebih berat turun dan mendesaknya ke atas. Asap dupa naik dengan cara yang sama.</p>
+          <p class="inti">Air laut pasang dan surut karena tarikan Bulan dan Matahari.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. COBA -->
+<section class="adegan coba" id="coba" data-nama="Coba sendiri">
+  <canvas data-scene="aduk" tabindex="0" role="application" aria-label="Kolam fluida. Gerakkan kursor atau geser jari untuk mengaduk, atau tekan tombol panah di keyboard." aria-describedby="coba-petunjuk"></canvas>
+  <div class="coba-atas">
+    <h2>Sekarang, aduk sendiri</h2>
+    <p id="coba-petunjuk"><span class="untuk-kursor">Gerakkan kursor di layar ini, atau klik lalu pakai tombol panah.</span><span class="untuk-jari">Geser jari ke samping untuk mengaduk. Geser ke atas untuk lanjut membaca.</span></p>
+  </div>
+  <div class="coba-bawah">
+    <div class="geseran">
+      <label for="kental-atur">Kekentalan: <output id="kental-nilai" for="kental-atur">encer</output></label>
+      <input type="range" id="kental-atur" min="0" max="100" value="0" step="1" aria-valuetext="encer">
+      <div class="ujung" aria-hidden="true"><span>encer</span><span>kental</span></div>
+    </div>
+    <button type="button" class="tombol" id="aduk-ulang">Mulai ulang</button>
+    <p class="kecil">Simulasi 2D yang dihitung langsung di perangkatmu. Slider ini mengubah angka kekentalan di dalam hitungannya, bukan sekadar tampilannya. Warnanya hanya pewarna, supaya gerakannya terlihat.<span class="pengganti"> Perangkatmu tidak mendukung WebGL, jadi yang kamu lihat adalah versi yang lebih kasar.</span></p>
+  </div>
+</section>
+
+<!-- 7. RUMUS -->
+<section id="rumus" data-nama="Rumusnya">
+  <div class="layar-kata">
+    <h2>Sekarang, rumusnya</h2>
+    <p class="kalimat">
+      <span>perubahan gerak</span>
+      <span class="tanda">=</span>
+      <span class="w-tekanan">tekanan</span>
+      <span class="tanda">+</span>
+      <span class="w-kental">kekentalan</span>
+      <span class="tanda">+</span>
+      <span class="w-gaya">gaya luar</span>
+    </p>
+    <p class="pengantar">Kalimat ini sudah kamu pahami. Di sebelah kiri ada akibatnya: gerak yang berubah. Di sebelah kanan ada penyebabnya. Lalu di mana <b class="w-arus">terbawa arus</b>? Ia bersembunyi di sisi kiri, karena sebagian perubahan gerak terjadi saat fluida hanyut ke tempat baru.</p>
+    <p class="pengantar">Rumus aslinya hanya kalimat itu, ditulis lebih ringkas.</p>
+  </div>
+
+  <div class="adegan lab" id="lab">
+    <h3 class="tersembunyi">Persamaan Navier-Stokes, simbol demi simbol</h3>
+    <div class="persamaan" role="group" aria-label="Persamaan Navier-Stokes. Pilih satu simbol untuk melihat artinya.">
+      <span class="baris">
+        <button type="button" data-s="rho">ρ</button><i class="diam-saja">(</i><button type="button" data-s="dudt">∂u/∂t</button><i class="diam-saja op">+</i><button type="button" data-s="u" class="w-arus">u</button><button type="button" data-s="adv" class="w-arus">·∇u</button><i class="diam-saja">)</i>
+      </span>
+      <span class="baris">
+        <button type="button" data-s="eq">=</button><button type="button" data-s="grad" class="w-tekanan">−∇</button><button type="button" data-s="p" class="w-tekanan">p</button><i class="diam-saja op">+</i><button type="button" data-s="mu" class="w-kental">μ</button><button type="button" data-s="lap" class="w-kental">∇²u</button><i class="diam-saja op">+</i><button type="button" data-s="f" class="w-gaya">f</button>
+      </span>
+      <span class="baris syarat"><span class="dengan">dengan</span><button type="button" data-s="div">∇·u = 0</button></span>
+    </div>
+    <div class="lab-isi">
+      <div class="lab-teks" aria-live="polite">
+        <p class="lab-petunjuk">Pilih simbol mana saja.</p>
+        <h4 id="lab-judul"></h4>
+        <p id="lab-arti"></p>
+        <p id="lab-contoh" class="lab-contoh"></p>
+      </div>
+      <div class="lab-gambar"><canvas data-scene="rumus" role="img" aria-label="Animasi untuk simbol yang dipilih"></canvas></div>
+    </div>
+    <p class="jenis">Ilustrasi</p>
+  </div>
+
+  <div class="layar-kata pendek">
+    <p class="kutipan">Mungkin bukan yang terindah di atas kertas, tapi indah saat bergerak.</p>
+  </div>
+</section>
+
+<!-- 8. KASUS -->
+<section id="kasus" data-nama="Tebak dulu">
+  <div class="layar-kata pendek">
+    <h2>Tebak dulu, baru lihat</h2>
+    <p class="pengantar">Empat kejadian sehari-hari. Pilih tebakanmu, lalu lihat apa yang terjadi. Salah pun tidak apa-apa, karena biasanya dari situ pahamnya.</p>
+  </div>
+
+  <div class="adegan kuis" id="kasus-asap" data-kuis="dupa2">
+    <div class="panggung">
+      <canvas data-scene="dupa2" role="img" aria-label="Asap dupa. Setelah kamu menebak, asapnya menunjukkan bagian tenang di bawah dan bagian kacau di atas."></canvas>
+      <p class="jenis">Simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <fieldset class="narasi tebak">
+          <legend>Kenapa asap dupa akhirnya berantakan?</legend>
+          <button type="button" data-nilai="0">Pasti ada angin yang mengganggunya</button>
+          <button type="button" data-nilai="1">Makin naik, geraknya makin sulit dirapikan kekentalan</button>
+          <button type="button" data-nilai="0">Asapnya mendingin lalu jatuh</button>
+          <p class="hasil" role="status"></p>
+        </fieldset>
+      </div>
+      <div class="langkah jawaban">
+        <div class="narasi">
+          <h3>Tarik-menarik di dalam asap</h3>
+          <p>Di dekat bara, asap masih tipis dan pelan. <b class="w-kental">Kekentalan</b> udara sanggup meredam setiap goyangan kecil. Aliran yang rapi seperti ini disebut <strong>laminar</strong>.</p>
+          <p>Makin naik, asap makin cepat dan makin lebar. Goyangan kecil <b class="w-arus">terbawa arus</b>, membesar, dan kekentalan tidak sempat meredamnya. Aliran yang penuh pusaran acak ini disebut <strong>turbulen</strong>.</p>
+        </div>
+      </div>
+      <div class="langkah jawaban">
+        <div class="narasi">
+          <h3>Bilangan Reynolds</h3>
+          <p>Siapa yang menang bisa diringkas menjadi satu angka: seberapa kuat gerak fluida dibandingkan kekentalannya. Angkanya kecil, aliran rapi. Angkanya besar, aliran mudah kacau.</p>
+          <div class="geseran">
+            <label for="re-atur">Bilangan Reynolds: <output id="re-nilai" for="re-atur">tinggi</output></label>
+            <input type="range" id="re-atur" min="0" max="100" value="100" step="1">
+            <div class="ujung" aria-hidden="true"><span>kekentalan menang</span><span>gerak menang</span></div>
+          </div>
+          <p class="kecil">Tunggu beberapa detik setelah menggeser, karena asap baru perlu waktu untuk naik.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adegan kuis" id="kasus-sungai" data-kuis="sempit">
+    <div class="panggung">
+      <canvas data-scene="sempit" role="img" aria-label="Sungai dilihat dari atas. Setelah kamu menebak, bagian tengahnya menyempit dan air di sana mengalir lebih cepat."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <fieldset class="narasi tebak">
+          <legend>Sungai menyempit. Airnya jadi lebih cepat atau lebih lambat?</legend>
+          <button type="button" data-nilai="1">Lebih cepat</button>
+          <button type="button" data-nilai="0">Lebih lambat, karena terhalang</button>
+          <button type="button" data-nilai="0">Sama saja</button>
+          <p class="hasil" role="status"></p>
+        </fieldset>
+      </div>
+      <div class="langkah jawaban">
+        <div class="narasi">
+          <h3>Airnya tidak bisa menunggu</h3>
+          <p>Air yang masuk dari hulu harus keluar di hilir, karena tidak ada air yang hilang di tengah jalan. Kalau jalannya tinggal separuh, air harus lewat dua kali lebih cepat.</p>
+          <div class="geseran">
+            <label for="lebar-atur">Lebar bagian sempit: <output id="lebar-nilai" for="lebar-atur">40%</output></label>
+            <input type="range" id="lebar-atur" min="25" max="100" value="40" step="1">
+            <div class="ujung" aria-hidden="true"><span>sempit</span><span>lebar penuh</span></div>
+          </div>
+          <p>Kamu melakukan hal yang sama saat menutup sebagian ujung selang dengan jempol.</p>
+          <p class="kecil">Hitungan ini menganggap kedalaman sungai sama di mana-mana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adegan kuis" id="kasus-madu" data-kuis="madu">
+    <div class="panggung">
+      <canvas data-scene="madu" role="img" aria-label="Air dan madu diaduk sama kuat. Setelah pengaduk diangkat, madu hampir langsung diam sedangkan air masih berputar."></canvas>
+      <p class="jenis">Simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <fieldset class="narasi tebak">
+          <legend>Madu dan air diaduk sama kuat, lalu dilepas. Mana yang lebih cepat tenang?</legend>
+          <button type="button" data-nilai="0">Air</button>
+          <button type="button" data-nilai="1">Madu</button>
+          <button type="button" data-nilai="0">Bersamaan</button>
+          <p class="hasil" role="status"></p>
+        </fieldset>
+      </div>
+      <div class="langkah jawaban">
+        <div class="narasi">
+          <h3>Madu mengerem dirinya sendiri</h3>
+          <p>Di dalam madu, setiap lapisan menempel kuat pada tetangganya. Begitu pengaduk diangkat, <b class="w-kental">kekentalan</b> menghabiskan geraknya dan mengubahnya menjadi sedikit panas.</p>
+          <p>Air juga kental, tapi jauh lebih lemah. Pusarannya masih sempat berjalan-jalan.</p>
+          <button type="button" class="tombol" id="madu-ulang">Aduk lagi</button>
+          <p class="kecil">Di simulasi ini, selisih kekentalannya dibuat lebih kecil daripada selisih air dan madu yang asli.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adegan kuis" id="kasus-cuaca" data-kuis="cuaca">
+    <div class="panggung">
+      <canvas data-scene="cuaca" role="img" aria-label="Awan berputar dilihat dari atas. Setelah kamu menebak, langit dibagi menjadi kotak-kotak dengan satu panah angin di tiap kotak."></canvas>
+      <p class="jenis">Simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <fieldset class="narasi tebak">
+          <legend>Bagaimana komputer memperkirakan cuaca besok?</legend>
+          <button type="button" data-nilai="0">Mencari hari yang mirip di masa lalu</button>
+          <button type="button" data-nilai="0">Menonton gerak awan dari satelit</button>
+          <button type="button" data-nilai="1">Membagi langit menjadi kotak-kotak, lalu menghitung tiap kotak</button>
+          <p class="hasil" role="status"></p>
+        </fieldset>
+      </div>
+      <div class="langkah jawaban">
+        <div class="narasi">
+          <h3>Langit dipotong menjadi kotak</h3>
+          <p>Komputer tidak bisa menghitung setiap titik di udara. Jadi langit dibagi menjadi kotak. Tiap kotak hanya menyimpan satu nilai angin, suhu, dan tekanan.</p>
+          <p>Lalu komputer bertanya pada tiap kotak: didorong siapa, dan beberapa menit lagi jadi seperti apa? Jawabannya dipakai untuk langkah berikutnya, terus sampai besok.</p>
+        </div>
+      </div>
+      <div class="langkah jawaban">
+        <div class="narasi">
+          <h3>Makin kecil kotaknya, makin berat</h3>
+          <p>Kotak besar cepat dihitung, tapi badai kecil bisa tidak terlihat. Kotak kecil lebih teliti, tapi jumlahnya melonjak.</p>
+          <div class="geseran">
+            <label for="kotak-atur">Ukuran kotak: <output id="kotak-nilai" for="kotak-atur"></output></label>
+            <input type="range" id="kotak-atur" min="12" max="130" value="48" step="2">
+            <div class="ujung" aria-hidden="true"><span>kecil</span><span>besar</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="langkah jawaban">
+        <div class="narasi">
+          <h3>Seberapa kecil di dunia nyata?</h3>
+          <p>GFS, model cuaca dunia milik Amerika Serikat, menghitung di titik-titik yang berjarak sekitar 28 km. Badai kecil bisa muat di antara dua titik itu.</p>
+          <p class="kecil">Model cuaca asli memakai kotak 3D dan memperhitungkan uap air, sinar matahari, dan bentuk permukaan Bumi. Di sini semuanya disederhanakan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. SEJARAH -->
+<section class="adegan" id="sejarah" data-nama="Sejarah singkat">
+  <div class="panggung">
+    <canvas data-scene="sejarah" role="img" aria-label="Lima aliran cahaya, masing-masing untuk Navier, Cauchy, Poisson, Saint-Venant, dan Stokes, bertemu menjadi satu, lalu ujungnya terurai menuju tanda tanya."></canvas>
+    <p class="jenis">Ilustrasi</p>
+  </div>
+  <div class="cerita">
+    <div class="langkah">
+      <div class="narasi">
+        <h2>Rumus yang lahir lima kali</h2>
+        <p class="tahun">1822</p>
+        <p>Rumus lama untuk aliran menganggap fluida tidak punya gesekan sama sekali. Claude-Louis Navier, insinyur jalan dan jembatan dari Prancis, menambahkan pengaruh kekentalan ke dalamnya.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <p class="tahun">1828–1843</p>
+        <p>Cauchy, Poisson, dan Saint-Venant menurunkan rumus yang sama lagi, masing-masing dengan alasan sendiri. Sebagian mengabaikan karya pendahulunya, sebagian malah meremehkannya.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <p class="tahun">1845</p>
+        <p>George Stokes di Inggris menerbitkan versinya, lalu membandingkannya dengan banyak percobaan. Nama dia dan Navier yang akhirnya melekat.</p>
+        <p class="kecil">Tahun-tahun ini sedikit berbeda antar sumber, tergantung yang dihitung tanggal dibacakan atau tanggal terbit.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <p class="tahun">2000</p>
+        <p>Clay Mathematics Institute menawarkan <strong>US$1 juta</strong> untuk satu pertanyaan tentang rumus ini: di ruang tiga dimensi, apakah aliran yang awalnya mulus selalu tetap mulus?</p>
+        <p>Jawabannya harus berupa bukti matematika, bukan hasil percobaan atau simulasi. Itu yang membuatnya sulit.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <p class="tahun">2026</p>
+        <p>Pada 8 September 2026, OpenAI mengumumkan bukti buatan AI bahwa aliran 3D bisa mengalami <strong>blow-up</strong>: kecepatannya tumbuh tanpa batas dalam waktu yang terbatas. Bukti itu memakai gaya dari luar.</p>
+        <p class="status">Status: diklaim, masih diperiksa.</p>
+        <p class="kecil">Diperbarui 24 Desember 2026.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h3>Lalu, tanpa gaya dari luar</h3>
+        <p>Pada 20 November 2026, matematikawan Tristan Buckmaster dari New York University dan Levent Alpöge dari Anthropic mengumumkan klaim kedua. Menurut mereka, blow-up bisa terjadi dari awal yang mulus, bahkan tanpa dorongan dari luar.</p>
+        <p>Bukti ini juga banyak dibantu AI. Saat diumumkan, sebagian data untuk memeriksanya belum dibuka.</p>
+        <p class="status">Status: diklaim, belum diverifikasi.</p>
+        <p>Clay masih menandai soal ini "Active". Cerita lengkapnya ada di <a href="misteri.html#klaim">halaman 3</a>.</p>
+        <p class="kecil">Diperbarui 24 Desember 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. SALAH PAHAM -->
+<section id="salah-paham" data-nama="Salah paham">
+  <div class="adegan" id="paham-pakai">
+    <div class="panggung">
+      <canvas data-scene="sayap" role="img" aria-label="Garis-garis asap mengalir melewati penampang sayap pesawat dan terurai di belakangnya."></canvas>
+      <p class="jenis">Simulasi 2D</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <h2>Dua salah paham yang umum</h2>
+          <p class="keliru">"Belum dipecahkan berarti tidak bisa dipakai."</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Justru dipakai setiap hari</h3>
+          <p>Yang belum tuntas adalah pembuktian matematikanya. Untuk pekerjaan nyata, komputer cukup menghitung jawaban yang mendekati, kotak demi kotak.</p>
+          <p>Cara ini dipakai untuk merancang pesawat, memperkirakan cuaca, dan mempelajari aliran darah. Sayap di layar ini juga dihitung dengan cara yang sama, dalam versi kecil.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="adegan" id="paham-ramal">
+    <div class="panggung">
+      <canvas data-scene="ramal" role="img" aria-label="Puluhan garis ramalan berawal hampir di titik yang sama, berjalan berimpit, lalu berpencar ke arah yang berbeda-beda."></canvas>
+      <p class="jenis">Hitungan sederhana</p>
+    </div>
+    <div class="cerita">
+      <div class="langkah">
+        <div class="narasi">
+          <p class="keliru">"Kalau punya rumusnya, kita bisa melihat masa depan."</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Selisih kecil bisa membesar</h3>
+          <p>Setiap garis ini memakai rumus yang sama persis. Yang berbeda hanya titik awalnya, dan bedanya sangat tipis. Awalnya semua berimpit, lalu berpencar.</p>
+          <p>Kita tidak pernah bisa mengukur setiap embusan angin di Bumi dengan sempurna. Jadi selalu ada selisih di awal.</p>
+        </div>
+      </div>
+      <div class="langkah">
+        <div class="narasi">
+          <h3>Batasnya sekitar dua minggu</h3>
+          <p>Sebuah penelitian tahun 2019 memperkirakan ramalan cuaca harian rata-rata hanya bisa sampai sekitar dua minggu, walaupun pengukuran awalnya nyaris sempurna. Sebagian peneliti lain meragukan bahwa batas itu mutlak.</p>
+          <p class="kecil">Garis-garis ini dihitung dari model mainan buatan Edward Lorenz, versi sangat sederhana dari udara yang dipanaskan. Ini bukan ramalan cuaca sungguhan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. PENUTUP -->
+<section class="adegan" id="penutup" data-nama="Penutup">
+  <div class="panggung">
+    <canvas data-scene="tenang" role="img" aria-label="Asap dupa naik perlahan dan mulus, belum pecah."></canvas>
+    <p class="jenis">Simulasi 2D</p>
+  </div>
+  <div class="cerita">
+    <div class="langkah">
+      <div class="narasi">
+        <p>Kita kembali ke kamar yang sunyi. Baranya masih menyala.</p>
+        <p>Sekarang kamu tahu apa yang bekerja di dalam benang tipis itu. Ia <b class="w-arus">terbawa arusnya sendiri</b>, didesak <b class="w-tekanan">tekanan</b>, dirapikan <b class="w-kental">kekentalan</b>, dan diangkat oleh <b class="w-gaya">gaya dari luar</b>.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <p>Aturan yang sama menggerakkan sungai, badai, dan udara yang baru saja kamu embuskan.</p>
+        <p>Rumusnya muat di selembar kertas. Tapi masih ada satu hal yang belum bisa kita jawab dengan pasti.</p>
+      </div>
+    </div>
+    <div class="langkah">
+      <div class="narasi">
+        <h2>Kalau aliran awalnya mulus, apakah ia selalu tetap mulus?</h2>
+        <p><a class="lanjut" href="teori.html">Lanjut ke halaman 2: Membaca Rumusnya</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="kaki">
+  <div class="kaki-isi">
+    <section aria-labelledby="jujur">
+      <h2 id="jujur">Mana yang simulasi, mana yang ilustrasi</h2>
+      <p>Setiap visual diberi label kecil di sudutnya.</p>
+      <dl>
+        <dt>Simulasi 2D</dt>
+        <dd>Gerakannya dihitung dari persamaan Navier-Stokes di perangkatmu, tapi hanya dalam dua dimensi dan disederhanakan. Pusaran di dunia nyata bergerak dalam tiga dimensi, jadi bentuknya bisa berbeda. Angka kekentalannya dipilih supaya bedanya jelas, bukan diukur dari bahan asli.</dd>
+        <dt>Hitungan sederhana</dt>
+        <dd>Memakai rumus yang lebih kecil untuk satu gejala saja: gesekan antar lapisan, laju air di sungai yang menyempit, dan model Lorenz.</dd>
+        <dt>Ilustrasi</dt>
+        <dd>Digambar untuk menjelaskan gagasan. Gerakannya tidak dihitung dari persamaan Navier-Stokes.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="sumber">
+      <h2 id="sumber">Sumber</h2>
+      <ul>
+        <li><a href="https://arxiv.org/pdf/2401.13669">Bistafa, "200 Years of the Navier-Stokes Equation"</a>. Navier 1822, penurunan ulang oleh Cauchy, Poisson, dan Saint-Venant, serta Stokes 1845.</li>
+        <li><a href="https://www.scielo.br/j/rbef/a/nNpqpRmKN8J3zPhV4WN4vFF/?lang=en">Bistafa, "On the development of the Navier-Stokes equation by Navier" (2018)</a>. Tahun terbit Cauchy, Poisson, dan Saint-Venant.</li>
+        <li><a href="https://data-ww3.ifremer.fr/BIB/Darrigol_AHES2002.pdf">Darrigol, "Between Hydrodynamics and Elasticity Theory: The First Five Births of the Navier-Stokes Equation" (2002)</a>. Dirujuk lewat tulisan Bistafa.</li>
+        <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Navier/">MacTutor, biografi Navier</a>. Pekerjaannya sebagai insinyur jalan dan jembatan.</li>
+        <li><a href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/navier-stokes-equation/">NASA, "Navier-Stokes Equation"</a>. Isi persamaan dan pendekatan dengan komputer.</li>
+        <li><a href="https://www.claymath.org/millennium/navier-stokes-equation/">Clay Mathematics Institute, "Navier-Stokes Equation"</a> dan <a href="https://www.claymath.org/millennium-problems/">halaman hadiahnya</a>. Status "Active" dilihat pada 24 Desember 2026.</li>
+        <li><a href="https://openai.com/index/navier-stokes-solution/">OpenAI, "On the Navier–Stokes Millennium Prize Problem" (8 September 2026)</a>. Pengumuman dari pihak yang mengklaim.</li>
+        <li><a href="https://www.scientificamerican.com/article/ai-just-solved-the-real-navier-stokes-problem/">Scientific American (20 November 2026)</a> dan <a href="https://thenextweb.com/news/navier-stokes-blow-up-without-force-buckmaster-alpoge">The Next Web (21 November 2026)</a>. Klaim Buckmaster dan Alpöge tanpa gaya dari luar.</li>
+        <li><a href="https://arxiv.org/abs/2612.09131">Newton, Gibbon, dan Sreenivasan (Desember 2026)</a>. Ulasan atas kedua klaim blow-up.</li>
+        <li><a href="https://www.psu.edu/news/research/story/predictability-limit-scientists-find-bounds-weather-forecasting">Penn State, batas ramalan cuaca (2019)</a>. Perkiraan sekitar dua minggu.</li>
+        <li><a href="https://mdpi.com/2073-4433/15/7/837">Shen dkk., <i>Atmosphere</i> 15(7), 837 (2024)</a>. Alasan batas dua minggu belum tentu mutlak.</li>
+        <li><a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast">NOAA, Global Forecast System</a>. Jarak antar titik hitung GFS.</li>
+      </ul>
+    </section>
+  </div>
+</footer>
+
+<script src="js/fluid.js"></script>
+<script src="js/core.js"></script>
+<script src="js/scenes-sim.js"></script>
+<script src="js/scenes-2d.js"></script>
+<script src="js/ui-umum.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

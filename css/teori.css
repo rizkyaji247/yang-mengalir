@@ -1,0 +1,74 @@
+/* Tambahan untuk halaman 2: rumus, hitungan, dan panel gambar. */
+math { font-family: "STIX Two Math", "Cambria Math", "STIX Two Text", math, serif; font-size: 1.1em; }
+.vek { font-weight: 700; }
+mi.vek { font-style: italic; }
+.rumus { overflow-x: auto; overflow-y: hidden; padding: .25rem 0; font-size: 1.32em; max-width: 100%; }
+.rumus math { text-align: left; margin: 0; width: max-content; }
+.rumus + .rumus { margin-top: -.7rem; }
+.w-dingin { color: #8fb8ff; }
+.narasi { width: min(100%, 27.5rem); }
+.judul-utama h1 { font-size: clamp(3.1rem, min(10vw, 21svh), 9rem); }
+.bacaan { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bacaan:empty { display: none; }
+.rapat { white-space: nowrap; }
+.sumber-catatan { margin-bottom: 1.1rem; }
+
+/* Persamaan lengkap, dengan suku yang diabaikan dicoret */
+.hidup { display: flex; flex-direction: column; gap: .35rem; border-top: 1px solid #59606a; padding-top: .8rem; }
+.hidup-rumus { font: italic 1.36rem/1.35 var(--rumus); }
+.hidup-rumus > span { white-space: nowrap; }
+.hidup .mati { color: #8d9096; text-decoration: line-through 2px; }
+
+.hitung { border-left: 3px solid #6a717b; padding-left: 1rem; }
+.hitung summary { cursor: pointer; font-weight: 600; padding: .55rem 0; min-height: 44px; }
+.hitung summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+.hitung > div { display: flex; flex-direction: column; gap: .6rem; padding-bottom: .4rem; }
+.hitung .rumus { font-size: 1.15em; }
+
+/* Baris pembantu: arti rumus dan ringkasan bagian */
+.dibaca { border-left: 4px solid var(--arus); padding-left: .9rem; }
+.intinya { border-left: 4px solid var(--bara); padding-left: .9rem; font-weight: 600; }
+.dibaca > b:first-child { color: var(--arus); } .intinya > b:first-child { color: var(--bara); }
+.kamus { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 0 3rem; max-width: 64rem; }
+.kamus div { display: grid; grid-template-columns: 3.4rem 1fr; align-items: center; gap: .8rem; padding: .55rem 0; border-bottom: 1px solid #3b424b; }
+.kamus dt { font-size: 1.35em; } .kamus dd { margin: 0; }
+
+/* Pilihan operasi */
+.pilihan button { background: rgba(18, 22, 28, .92); border: 1px solid #6a717b; border-radius: 3px; padding: .55rem .8rem; min-height: 56px; cursor: pointer; text-align: left; }
+.pilihan button:hover { background: #232a33; }
+.lab-op { grid-template-rows: auto 1fr; }
+.lab-op .lab-isi { grid-template-columns: minmax(16rem, 27rem) minmax(0, 1fr); }
+.pilihan { display: flex; flex-wrap: wrap; gap: .7rem; }
+.pilihan button { font: 600 1rem/1.2 var(--isi); color: var(--teks); }
+.pilihan .op-rumus { font: italic 1.5rem/1 var(--rumus); margin-right: .5rem; }
+.pilihan button[aria-pressed="true"] { border-color: var(--teks); box-shadow: inset 0 -4px 0 var(--bara); }
+.lab-op canvas { touch-action: pan-y; cursor: crosshair; }
+[data-untuk]:not([hidden]) { display: flex; flex-direction: column; gap: .9rem; }
+
+/* Daftar angka */
+.cara { margin: 0; }
+.cara dt { font-weight: 700; } .cara dd { margin: 0 0 .7rem; }
+
+@media (max-width: 820px), (max-aspect-ratio: 19/20) {
+  .narasi { width: 100%; max-width: 34rem; }
+  .judul-utama .narasi { background: rgba(5, 7, 10, .55); box-shadow: 0 0 2.4rem 2rem rgba(5, 7, 10, .55); }
+  .rumus { font-size: 1.2em; }
+  .hidup-rumus { font-size: 1.2rem; }
+  .lab-op .lab-isi { grid-template-columns: 1fr; }
+  .lab-op .lab-teks { min-height: 25rem; }
+  .pilihan { gap: .5rem; } .pilihan button { flex: 1 1 auto; padding: .5rem .6rem; min-height: 48px; }
+  .pilihan .op-rumus { font-size: 1.25rem; margin-right: .25rem; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .narasi { width: min(50%, 27rem); } }
+
+/* Layar tegak: gambar menempel di atas, teks lewat di bawahnya, jadi keduanya tidak bertumpuk. */
+@media (max-width: 820px) and (min-height: 521px), (max-aspect-ratio: 19/20) {
+  .berpanel > .panggung { height: 44vh; height: 44svh; z-index: 3; border-bottom: 1px solid #2c323a; }
+  .berpanel > .cerita { padding: 44svh var(--tepi) 8svh; }
+  .berpanel .langkah, .berpanel > .cerita > .langkah:first-child { min-height: 62svh; justify-content: flex-start; padding: 2.2rem 0 6svh; }
+  .berpanel .narasi { background: none; box-shadow: none; }
+  .berpanel .jenis { top: auto; bottom: .25rem; right: .5rem; font-size: .75rem; padding: 0 .4rem; }
+}
+
+/* HP miring: teks dipersempit supaya tidak menindih gambar. */
+@media (max-height: 520px) and (min-aspect-ratio: 19/20) { .berpanel .narasi { width: auto; max-width: 44vw; } }
